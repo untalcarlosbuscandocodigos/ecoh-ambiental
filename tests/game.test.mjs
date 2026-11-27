@@ -29,7 +29,7 @@ test('Las preguntas múltiples requieren exactamente el conjunto correcto',()=>{
  assert.equal(data.rights.questions.filter(q=>q.multiple).length,2);
 });
 test('Todos los recursos locales referenciados existen y las preguntas son coherentes',()=>{
- const paths=new Set();function walk(v){if(typeof v==='string'&&v.startsWith('/assets/'))paths.add(v);else if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==='object')Object.values(v).forEach(walk);}walk(data);
+ const paths=new Set();function walk(v){if(typeof v==='string'&&v.startsWith('./assets/'))paths.add(v);else if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==='object')Object.values(v).forEach(walk);}walk(data);
  assert.ok(paths.size>=100);for(const p of paths)assert.ok(existsSync(path.join(root,'public',p)),p);
  assert.equal(data.lessons.length,12);assert.equal(data.lessons.flatMap(v=>v.objects).length,72);
  for(const q of data.rights.questions){assert.ok(q.correct.length);assert.ok(q.correct.every(id=>q.options.some(o=>o.id===id)));}

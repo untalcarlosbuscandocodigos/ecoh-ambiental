@@ -1,9 +1,1 @@
-{
-  "name": "ecoh-ambiental",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "description": "Educación ambiental para Bolivia y Guatemala",
-  "engines": {"node": ">=24 <25"},
-  "scripts": {"start": "node --env-file-if-exists=.env server.mjs", "test": "node --test tests/*.test.mjs", "check": "node --check server.mjs && node --check public/app.js"}
-}
+{"name":"ecoh-ambiental-gratuita","version":"0.2.0","private":true,"type":"module","scripts":{"test":"node --test tests/game.test.mjs tests/forms.test.mjs","check":"node --check public/app.js && node --check public/sw.js"}}

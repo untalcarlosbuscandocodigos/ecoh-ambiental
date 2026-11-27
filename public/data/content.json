@@ -29,36 +29,36 @@
         "Cartón de huevos",
         "Cajas en general"
       ],
-      "illustration": "/assets/original/game_img_garbage_yellow.png",
+      "illustration": "./assets/original/game_img_garbage_yellow.png",
       "objects": [
         {
           "id": "gu_yellow_obj1",
-          "image": "/assets/original/gu_yellow_obj1.png",
+          "image": "./assets/original/gu_yellow_obj1.png",
           "label": "Periódico"
         },
         {
           "id": "gu_yellow_obj2",
-          "image": "/assets/original/gu_yellow_obj2.png",
+          "image": "./assets/original/gu_yellow_obj2.png",
           "label": "Caja de cartón"
         },
         {
           "id": "gu_yellow_obj3",
-          "image": "/assets/original/gu_yellow_obj3.png",
+          "image": "./assets/original/gu_yellow_obj3.png",
           "label": "Papel arrugado"
         },
         {
           "id": "gu_yellow_obj4",
-          "image": "/assets/original/gu_yellow_obj4.png",
+          "image": "./assets/original/gu_yellow_obj4.png",
           "label": "Revista"
         },
         {
           "id": "gu_yellow_obj5",
-          "image": "/assets/original/gu_yellow_obj5.png",
+          "image": "./assets/original/gu_yellow_obj5.png",
           "label": "Cuaderno"
         },
         {
           "id": "gu_yellow_obj6",
-          "image": "/assets/original/gu_yellow_obj6.png",
+          "image": "./assets/original/gu_yellow_obj6.png",
           "label": "Cartón de huevos"
         }
       ],
@@ -87,36 +87,36 @@
         "Pachas",
         "Duropord"
       ],
-      "illustration": "/assets/original/game_img_garbage_blue.png",
+      "illustration": "./assets/original/game_img_garbage_blue.png",
       "objects": [
         {
           "id": "gu_blue_obj1",
-          "image": "/assets/original/gu_blue_obj1.png",
+          "image": "./assets/original/gu_blue_obj1.png",
           "label": "Bolsa de plástico"
         },
         {
           "id": "gu_blue_obj2",
-          "image": "/assets/original/gu_blue_obj2.png",
+          "image": "./assets/original/gu_blue_obj2.png",
           "label": "Botella de plástico"
         },
         {
           "id": "gu_blue_obj3",
-          "image": "/assets/original/gu_blue_obj3.png",
+          "image": "./assets/original/gu_blue_obj3.png",
           "label": "Envase de plástico"
         },
         {
           "id": "gu_blue_obj4",
-          "image": "/assets/original/gu_blue_obj4.png",
+          "image": "./assets/original/gu_blue_obj4.png",
           "label": "Pulverizador de plástico"
         },
         {
           "id": "gu_blue_obj5",
-          "image": "/assets/original/gu_blue_obj5.png",
+          "image": "./assets/original/gu_blue_obj5.png",
           "label": "Cubeta de plástico"
         },
         {
           "id": "gu_blue_obj6",
-          "image": "/assets/original/gu_blue_obj6.png",
+          "image": "./assets/original/gu_blue_obj6.png",
           "label": "Botella de producto de limpieza"
         }
       ],
@@ -142,36 +142,36 @@
         "Televisores",
         "Lámparas"
       ],
-      "illustration": "/assets/original/game_img_garbage_red.png",
+      "illustration": "./assets/original/game_img_garbage_red.png",
       "objects": [
         {
           "id": "gu_red_obj1",
-          "image": "/assets/original/gu_red_obj1.png",
+          "image": "./assets/original/gu_red_obj1.png",
           "label": "Televisor"
         },
         {
           "id": "gu_red_obj2",
-          "image": "/assets/original/gu_red_obj2.png",
+          "image": "./assets/original/gu_red_obj2.png",
           "label": "Batería de automóvil"
         },
         {
           "id": "gu_red_obj3",
-          "image": "/assets/original/gu_red_obj3.png",
+          "image": "./assets/original/gu_red_obj3.png",
           "label": "Pila"
         },
         {
           "id": "gu_red_obj4",
-          "image": "/assets/original/gu_red_obj4.png",
+          "image": "./assets/original/gu_red_obj4.png",
           "label": "Computadora portátil"
         },
         {
           "id": "gu_red_obj5",
-          "image": "/assets/original/gu_red_obj5.png",
+          "image": "./assets/original/gu_red_obj5.png",
           "label": "Batería"
         },
         {
           "id": "gu_red_obj6",
-          "image": "/assets/original/gu_red_obj6.png",
+          "image": "./assets/original/gu_red_obj6.png",
           "label": "Teléfono móvil"
         }
       ],
@@ -195,36 +195,36 @@
         "Botellas de frutas",
         "Frascos de vidrio"
       ],
-      "illustration": "/assets/original/game_img_garbage_celeste.png",
+      "illustration": "./assets/original/game_img_garbage_celeste.png",
       "objects": [
         {
           "id": "gu_celeste_obj1",
-          "image": "/assets/original/gu_celeste_obj1.png",
+          "image": "./assets/original/gu_celeste_obj1.png",
           "label": "Botella de vidrio de vino"
         },
         {
           "id": "gu_celeste_obj2",
-          "image": "/assets/original/gu_celeste_obj2.png",
+          "image": "./assets/original/gu_celeste_obj2.png",
           "label": "Botella de vidrio transparente"
         },
         {
           "id": "gu_celeste_obj3",
-          "image": "/assets/original/gu_celeste_obj3.png",
+          "image": "./assets/original/gu_celeste_obj3.png",
           "label": "Botella de vidrio verde"
         },
         {
           "id": "gu_celeste_obj4",
-          "image": "/assets/original/gu_celeste_obj4.png",
+          "image": "./assets/original/gu_celeste_obj4.png",
           "label": "Botella de refresco de vidrio"
         },
         {
           "id": "gu_celeste_obj5",
-          "image": "/assets/original/gu_celeste_obj5.png",
+          "image": "./assets/original/gu_celeste_obj5.png",
           "label": "Botella de vidrio"
         },
         {
           "id": "gu_celeste_obj6",
-          "image": "/assets/original/gu_celeste_obj6.png",
+          "image": "./assets/original/gu_celeste_obj6.png",
           "label": "Frasco de vidrio"
         }
       ],
@@ -245,36 +245,36 @@
         "Envases multicapa de leche",
         "Cartones de bebidas"
       ],
-      "illustration": "/assets/original/game_img_garbage_orange.png",
+      "illustration": "./assets/original/game_img_garbage_orange.png",
       "objects": [
         {
           "id": "gu_orange_obj1",
-          "image": "/assets/original/gu_orange_obj1.png",
+          "image": "./assets/original/gu_orange_obj1.png",
           "label": "Envase multicapa de bebida"
         },
         {
           "id": "gu_orange_obj2",
-          "image": "/assets/original/gu_orange_obj2.png",
+          "image": "./assets/original/gu_orange_obj2.png",
           "label": "Envase multicapa de yogur"
         },
         {
           "id": "gu_orange_obj3",
-          "image": "/assets/original/gu_orange_obj3.png",
+          "image": "./assets/original/gu_orange_obj3.png",
           "label": "Envase multicapa de jugo"
         },
         {
           "id": "gu_orange_obj4",
-          "image": "/assets/original/gu_orange_obj4.png",
+          "image": "./assets/original/gu_orange_obj4.png",
           "label": "Envase multicapa de alimento"
         },
         {
           "id": "gu_orange_obj5",
-          "image": "/assets/original/gu_orange_obj5.png",
+          "image": "./assets/original/gu_orange_obj5.png",
           "label": "Envase multicapa de jugo de naranja"
         },
         {
           "id": "gu_orange_obj6",
-          "image": "/assets/original/gu_orange_obj6.png",
+          "image": "./assets/original/gu_orange_obj6.png",
           "label": "Envase multicapa de leche"
         }
       ],
@@ -299,36 +299,36 @@
         "Envases de Sardina",
         "Latas"
       ],
-      "illustration": "/assets/original/game_img_garbage_black.png",
+      "illustration": "./assets/original/game_img_garbage_black.png",
       "objects": [
         {
           "id": "gu_black_obj1",
-          "image": "/assets/original/gu_black_obj1.png",
+          "image": "./assets/original/gu_black_obj1.png",
           "label": "Lata de bebida"
         },
         {
           "id": "gu_black_obj2",
-          "image": "/assets/original/gu_black_obj2.png",
+          "image": "./assets/original/gu_black_obj2.png",
           "label": "Lata aplastada"
         },
         {
           "id": "gu_black_obj3",
-          "image": "/assets/original/gu_black_obj3.png",
+          "image": "./assets/original/gu_black_obj3.png",
           "label": "Envase de aerosol"
         },
         {
           "id": "gu_black_obj4",
-          "image": "/assets/original/gu_black_obj4.png",
+          "image": "./assets/original/gu_black_obj4.png",
           "label": "Lata de conserva abierta"
         },
         {
           "id": "gu_black_obj5",
-          "image": "/assets/original/gu_black_obj5.png",
+          "image": "./assets/original/gu_black_obj5.png",
           "label": "Vaso metálico"
         },
         {
           "id": "gu_black_obj6",
-          "image": "/assets/original/gu_black_obj6.png",
+          "image": "./assets/original/gu_black_obj6.png",
           "label": "Lata de conserva"
         }
       ],
@@ -353,36 +353,36 @@
         "Baterías",
         "Computadoras"
       ],
-      "illustration": "/assets/original/game_img_garbage_black.png",
+      "illustration": "./assets/original/game_img_garbage_black.png",
       "objects": [
         {
           "id": "bo_black_obj1",
-          "image": "/assets/original/bo_black_obj1.png",
+          "image": "./assets/original/bo_black_obj1.png",
           "label": "Teléfono móvil"
         },
         {
           "id": "bo_black_obj2",
-          "image": "/assets/original/bo_black_obj2.png",
+          "image": "./assets/original/bo_black_obj2.png",
           "label": "Batería de automóvil"
         },
         {
           "id": "bo_black_obj3",
-          "image": "/assets/original/bo_black_obj3.png",
+          "image": "./assets/original/bo_black_obj3.png",
           "label": "Televisor"
         },
         {
           "id": "bo_black_obj4",
-          "image": "/assets/original/bo_black_obj4.png",
+          "image": "./assets/original/bo_black_obj4.png",
           "label": "Plancha eléctrica"
         },
         {
           "id": "bo_black_obj5",
-          "image": "/assets/original/bo_black_obj5.png",
+          "image": "./assets/original/bo_black_obj5.png",
           "label": "Bombilla"
         },
         {
           "id": "bo_black_obj6",
-          "image": "/assets/original/bo_black_obj6.png",
+          "image": "./assets/original/bo_black_obj6.png",
           "label": "Computadora portátil"
         }
       ],
@@ -406,36 +406,36 @@
         "Envases desechables",
         "Vaso de plástico"
       ],
-      "illustration": "/assets/original/game_img_garbage_yellow.png",
+      "illustration": "./assets/original/game_img_garbage_yellow.png",
       "objects": [
         {
           "id": "bo_yellow_obj1",
-          "image": "/assets/original/bo_yellow_obj1.png",
+          "image": "./assets/original/bo_yellow_obj1.png",
           "label": "Bolsa de plástico"
         },
         {
           "id": "bo_yellow_obj2",
-          "image": "/assets/original/bo_yellow_obj2.png",
+          "image": "./assets/original/bo_yellow_obj2.png",
           "label": "Botella de plástico aplastada"
         },
         {
           "id": "bo_yellow_obj3",
-          "image": "/assets/original/bo_yellow_obj3.png",
+          "image": "./assets/original/bo_yellow_obj3.png",
           "label": "Cuchara de plástico"
         },
         {
           "id": "bo_yellow_obj4",
-          "image": "/assets/original/bo_yellow_obj4.png",
+          "image": "./assets/original/bo_yellow_obj4.png",
           "label": "Vaso de plástico"
         },
         {
           "id": "bo_yellow_obj5",
-          "image": "/assets/original/bo_yellow_obj5.png",
+          "image": "./assets/original/bo_yellow_obj5.png",
           "label": "Envase de plástico"
         },
         {
           "id": "bo_yellow_obj6",
-          "image": "/assets/original/bo_yellow_obj6.png",
+          "image": "./assets/original/bo_yellow_obj6.png",
           "label": "Botella de plástico"
         }
       ],
@@ -459,36 +459,36 @@
         "Cáscara de huevo",
         "Restos de comida"
       ],
-      "illustration": "/assets/original/game_img_garbage_green.png",
+      "illustration": "./assets/original/game_img_garbage_green.png",
       "objects": [
         {
           "id": "bo_green_obj1",
-          "image": "/assets/original/bo_green_obj1.png",
+          "image": "./assets/original/bo_green_obj1.png",
           "label": "Resto de pollo"
         },
         {
           "id": "bo_green_obj2",
-          "image": "/assets/original/bo_green_obj2.png",
+          "image": "./assets/original/bo_green_obj2.png",
           "label": "Cáscara de plátano"
         },
         {
           "id": "bo_green_obj3",
-          "image": "/assets/original/bo_green_obj3.png",
+          "image": "./assets/original/bo_green_obj3.png",
           "label": "Espinas de pescado"
         },
         {
           "id": "bo_green_obj4",
-          "image": "/assets/original/bo_green_obj4.png",
+          "image": "./assets/original/bo_green_obj4.png",
           "label": "Cáscara de sandía"
         },
         {
           "id": "bo_green_obj5",
-          "image": "/assets/original/bo_green_obj5.png",
+          "image": "./assets/original/bo_green_obj5.png",
           "label": "Resto de manzana"
         },
         {
           "id": "bo_green_obj6",
-          "image": "/assets/original/bo_green_obj6.png",
+          "image": "./assets/original/bo_green_obj6.png",
           "label": "Zanahoria"
         }
       ],
@@ -512,36 +512,36 @@
         "Botellas de bebidas",
         "Frascos de vidrio"
       ],
-      "illustration": "/assets/original/game_img_garbage_silver.png",
+      "illustration": "./assets/original/game_img_garbage_silver.png",
       "objects": [
         {
           "id": "bo_silver_obj1",
-          "image": "/assets/original/bo_silver_obj1.png",
+          "image": "./assets/original/bo_silver_obj1.png",
           "label": "Frasco de vidrio"
         },
         {
           "id": "bo_silver_obj2",
-          "image": "/assets/original/bo_silver_obj2.png",
+          "image": "./assets/original/bo_silver_obj2.png",
           "label": "Botella de vidrio transparente"
         },
         {
           "id": "bo_silver_obj3",
-          "image": "/assets/original/bo_silver_obj3.png",
+          "image": "./assets/original/bo_silver_obj3.png",
           "label": "Botella de vidrio verde"
         },
         {
           "id": "bo_silver_obj4",
-          "image": "/assets/original/bo_silver_obj4.png",
+          "image": "./assets/original/bo_silver_obj4.png",
           "label": "Botella de vidrio"
         },
         {
           "id": "bo_silver_obj5",
-          "image": "/assets/original/bo_silver_obj5.png",
+          "image": "./assets/original/bo_silver_obj5.png",
           "label": "Botella rota"
         },
         {
           "id": "bo_silver_obj6",
-          "image": "/assets/original/bo_silver_obj6.png",
+          "image": "./assets/original/bo_silver_obj6.png",
           "label": "Fragmento de vidrio"
         }
       ],
@@ -566,36 +566,36 @@
         "Residuos con restos biológicos",
         "Pilas"
       ],
-      "illustration": "/assets/original/game_img_garbage_red.png",
+      "illustration": "./assets/original/game_img_garbage_red.png",
       "objects": [
         {
           "id": "bo_red_obj1",
-          "image": "/assets/original/bo_red_obj1.png",
+          "image": "./assets/original/bo_red_obj1.png",
           "label": "Jeringa"
         },
         {
           "id": "bo_red_obj2",
-          "image": "/assets/original/bo_red_obj2.png",
+          "image": "./assets/original/bo_red_obj2.png",
           "label": "Guante"
         },
         {
           "id": "bo_red_obj3",
-          "image": "/assets/original/bo_red_obj3.png",
+          "image": "./assets/original/bo_red_obj3.png",
           "label": "Gasa usada"
         },
         {
           "id": "bo_red_obj4",
-          "image": "/assets/original/bo_red_obj4.png",
+          "image": "./assets/original/bo_red_obj4.png",
           "label": "Barbijo"
         },
         {
           "id": "bo_red_obj5",
-          "image": "/assets/original/bo_red_obj5.png",
+          "image": "./assets/original/bo_red_obj5.png",
           "label": "Termómetro"
         },
         {
           "id": "bo_red_obj6",
-          "image": "/assets/original/bo_red_obj6.png",
+          "image": "./assets/original/bo_red_obj6.png",
           "label": "Pañal"
         }
       ],
@@ -619,36 +619,36 @@
         "Papel para envolver",
         "Cartulinas"
       ],
-      "illustration": "/assets/original/game_img_garbage_blue.png",
+      "illustration": "./assets/original/game_img_garbage_blue.png",
       "objects": [
         {
           "id": "bo_blue_obj1",
-          "image": "/assets/original/bo_blue_obj1.png",
+          "image": "./assets/original/bo_blue_obj1.png",
           "label": "Periódico"
         },
         {
           "id": "bo_blue_obj2",
-          "image": "/assets/original/bo_blue_obj2.png",
+          "image": "./assets/original/bo_blue_obj2.png",
           "label": "Papel arrugado"
         },
         {
           "id": "bo_blue_obj3",
-          "image": "/assets/original/bo_blue_obj3.png",
+          "image": "./assets/original/bo_blue_obj3.png",
           "label": "Caja de cartón"
         },
         {
           "id": "bo_blue_obj4",
-          "image": "/assets/original/bo_blue_obj4.png",
+          "image": "./assets/original/bo_blue_obj4.png",
           "label": "Cartón de huevos"
         },
         {
           "id": "bo_blue_obj5",
-          "image": "/assets/original/bo_blue_obj5.png",
+          "image": "./assets/original/bo_blue_obj5.png",
           "label": "Revista"
         },
         {
           "id": "bo_blue_obj6",
-          "image": "/assets/original/bo_blue_obj6.png",
+          "image": "./assets/original/bo_blue_obj6.png",
           "label": "Cuaderno"
         }
       ],
@@ -678,17 +678,17 @@
           {
             "id": "a",
             "text": "Pequeño, lleno de humo de automóviles y ruidoso",
-            "image": "/assets/original/rights_derechos_prgunta11.jpg"
+            "image": "./assets/original/rights_derechos_prgunta11.jpg"
           },
           {
             "id": "b",
             "text": "Saludable, limpio y equilibrado",
-            "image": "/assets/original/rights_derechos_prgunta12.jpg"
+            "image": "./assets/original/rights_derechos_prgunta12.jpg"
           },
           {
             "id": "c",
             "text": "Sin animales ni vegetación para que existan más lugares para los automóviles.",
-            "image": "/assets/original/rights_derechos_prgunta13.jpg"
+            "image": "./assets/original/rights_derechos_prgunta13.jpg"
           }
         ],
         "correct": [
@@ -707,17 +707,17 @@
           {
             "id": "a",
             "text": "Hogar y escuela",
-            "image": "/assets/original/rights_derechos_prgunta21.jpg"
+            "image": "./assets/original/rights_derechos_prgunta21.jpg"
           },
           {
             "id": "b",
             "text": "Ferias educativas",
-            "image": "/assets/original/rights_derechos_prgunta22.jpg"
+            "image": "./assets/original/rights_derechos_prgunta22.jpg"
           },
           {
             "id": "c",
             "text": "Calle o parques",
-            "image": "/assets/original/rights_derechos_prgunta23.jpg"
+            "image": "./assets/original/rights_derechos_prgunta23.jpg"
           }
         ],
         "correct": [
@@ -738,17 +738,17 @@
           {
             "id": "a",
             "text": "Sí, tienen la obligación",
-            "image": "/assets/original/rights_derechos_prgunta31.png"
+            "image": "./assets/original/rights_derechos_prgunta31.png"
           },
           {
             "id": "b",
             "text": "No, no tienen esa obligación",
-            "image": "/assets/original/rights_derechos_prgunta32.png"
+            "image": "./assets/original/rights_derechos_prgunta32.png"
           },
           {
             "id": "c",
             "text": "Todas las personas son responsables de sus residuos",
-            "image": "/assets/original/rights_derechos_prgunta33.png"
+            "image": "./assets/original/rights_derechos_prgunta33.png"
           }
         ],
         "correct": [
@@ -768,17 +768,17 @@
           {
             "id": "a",
             "text": "Reducir la generación de residuos sólidos",
-            "image": "/assets/original/rights_derechos_prgunta41.png"
+            "image": "./assets/original/rights_derechos_prgunta41.png"
           },
           {
             "id": "b",
             "text": "Hacer manualidades con los residuos aprovechables",
-            "image": "/assets/original/rights_derechos_prgunta42.png"
+            "image": "./assets/original/rights_derechos_prgunta42.png"
           },
           {
             "id": "c",
             "text": "Tener más contendores y personal de limpieza",
-            "image": "/assets/original/rights_derechos_prgunta43.png"
+            "image": "./assets/original/rights_derechos_prgunta43.png"
           }
         ],
         "correct": [
@@ -797,17 +797,17 @@
           {
             "id": "a",
             "text": "Antes de entregar al camión de basura",
-            "image": "/assets/original/rights_derechos_prgunta51.jpg"
+            "image": "./assets/original/rights_derechos_prgunta51.jpg"
           },
           {
             "id": "b",
             "text": "En cualquier momento y lugar, de inmediato cuando se genere el residuo",
-            "image": "/assets/original/rights_derechos_prgunta52.jpg"
+            "image": "./assets/original/rights_derechos_prgunta52.jpg"
           },
           {
             "id": "c",
             "text": "No es necesario",
-            "image": "/assets/original/rights_derechos_prgunta53.jpg"
+            "image": "./assets/original/rights_derechos_prgunta53.jpg"
           }
         ],
         "correct": [
@@ -826,17 +826,17 @@
           {
             "id": "a",
             "text": "Ríos y quebradas",
-            "image": "/assets/original/rights_derechos_prgunta61.jpg"
+            "image": "./assets/original/rights_derechos_prgunta61.jpg"
           },
           {
             "id": "b",
             "text": "Calles y plazas",
-            "image": "/assets/original/rights_derechos_prgunta62.jpg"
+            "image": "./assets/original/rights_derechos_prgunta62.jpg"
           },
           {
             "id": "c",
             "text": "Contendores destinados a la recolección de residuos sólidos",
-            "image": "/assets/original/rights_derechos_prgunta63.png"
+            "image": "./assets/original/rights_derechos_prgunta63.png"
           }
         ],
         "correct": [
@@ -858,7 +858,7 @@
       "name": "PROYECTO ECOH",
       "description": "El proyecto ECOH, es uno de los proyectos One Heath Network Funds 2021/2022, liderado por la Ing. Apolonia Rodriguez Gonzales. Participan activamente profesionales de la Universidad San Francisco Xavier de Chuquisaca, Universidad San Carlos de Guatemala y el CIH-LMU.",
       "url": "https://www.cih.lmu.de/activities/projects/ecoh",
-      "logo": "/assets/original/proyecto_ecoh.png",
+      "logo": "./assets/original/proyecto_ecoh.png",
       "source": {
         "path": "app/src/main/res/values/strings.xml"
       }
@@ -868,7 +868,7 @@
       "name": "One Health TARGET",
       "description": "El proyecto One Health Training And Research Global NETwork (OH TARGET), liderado por el Centro para la Salud internacional de la universidad Ludwig Maximilians (CIH-LMU), Alemania, tiene el objetivo primordial de contribuir a la mejora de las condiciones de salud en todo el mundo mediante la comprensión de los problemas de salud estructurales causados por el entorno de vida y el desarrollo de soluciones específicas del contexto en un enfoque holístico y participativo de la cooperación para el desarrollo.",
       "url": "https://www.cih.lmu.de/one-health-target/about_oh_target",
-      "logo": "/assets/original/logo_oh_baum.png",
+      "logo": "./assets/original/logo_oh_baum.png",
       "source": {
         "path": "app/src/main/res/values/strings.xml"
       }
@@ -878,7 +878,7 @@
       "name": "Ministerio Federal Alemán de Cooperación Económica y Desarrollo (BMZ)",
       "description": "Su objetivo es: Integrar, en forma significativa, las medidas destinadas a facilitar la adaptación al cambio climático y reducir las emisiones de gases de efecto invernadero dentro del apoyo que Alemania prevé a los países en desarrollo.",
       "url": "https://www.bmz.de/en/",
-      "logo": "/assets/original/logo_federal_ministry.png",
+      "logo": "./assets/original/logo_federal_ministry.png",
       "source": {
         "path": "app/src/main/res/values/strings.xml"
       }
@@ -888,7 +888,7 @@
       "name": "Servicio Alemán de Intercambio Académico (DAAD)",
       "description": "Fundado en Heidelberg en 1925 por iniciativa de un solo estudiante, el DAAD se ha convertido desde entonces en una de las organizaciones de financiación más importantes del mundo para el intercambio internacional de estudiantes e investigadores.",
       "url": "https://www.daad.de/en/the-daad/",
-      "logo": "/assets/original/logo_daad.png",
+      "logo": "./assets/original/logo_daad.png",
       "source": {
         "path": "app/src/main/res/values/strings.xml"
       }
@@ -898,7 +898,7 @@
       "name": "El Centro para la Salud Internacional del University Hospital Munich (LMU)",
       "description": "El Centro CIH-LMU para la Salud Internacional, es una red interdisciplinaria e internacional de excelencia con sede central ubicada en el hospital de la Universidad Ludwig-Maximilians de Munich en Alemania.",
       "url": "https://www.cih.lmu.de/",
-      "logo": "/assets/original/logo_lmu_klinikum.png",
+      "logo": "./assets/original/logo_lmu_klinikum.png",
       "source": {
         "path": "app/src/main/res/values/strings.xml"
       }
@@ -908,7 +908,7 @@
       "name": "Higher Education Excellence in Development Cooperation (EXCEED)",
       "description": "El programa \"Exceed - Excelencia en la educación superior en la cooperación para el desarrollo\" tiene como objetivo apoyar a las HEIs alemanas junto con sus socios en los países en desarrollo. Se brinda apoyo a aquellas instituciones que contribuyen a la realización de los Objetivos de Desarrollo del Milenio y otras políticas de desarrollo y cooperación de manera innovadora. El objetivo es fortalecer las HEIs en los campos de la educación, la investigación y la consultoría.",
       "url": "https://exceed.global/",
-      "logo": "/assets/original/logo_exceed.png",
+      "logo": "./assets/original/logo_exceed.png",
       "source": {
         "path": "app/src/main/res/values/strings.xml"
       }
@@ -918,7 +918,7 @@
       "name": "USFX",
       "description": "La Universidad San Francisco Xavier de Chuquisaca, Bolivia, es una de las universidades colaboradoras del CIH-LMU y participantes del proyecto ECOH.",
       "url": "https://www.usfx.bo",
-      "logo": "/assets/original/logo_usfx.png",
+      "logo": "./assets/original/logo_usfx.png",
       "source": {
         "path": "app/src/main/res/values/strings.xml"
       }
@@ -928,7 +928,7 @@
       "name": "Carrera de ingeniería ambiental",
       "description": "La Carrera de Ingeniería Ambiental de la Universidad San Francisco Xavier de Chuquisaca Bolivia, participante del proyecto ECOH.",
       "url": "https://www.facebook.com/IngAmbientalUSFX/",
-      "logo": "/assets/original/logo_ing_ambiental.png",
+      "logo": "./assets/original/logo_ing_ambiental.png",
       "source": {
         "path": "app/src/main/res/values/strings.xml"
       }
@@ -938,7 +938,7 @@
       "name": "GAM Sucre",
       "description": "El Gobierno Autónomo Municipal de Sucre, es una de las instituciones colaboradoras del proyecto ECOH, Bolivia.",
       "url": "https://sucre.bo",
-      "logo": "/assets/original/logo_alcaldia.jpeg",
+      "logo": "./assets/original/logo_alcaldia.jpeg",
       "source": {
         "path": "app/src/main/res/values/strings.xml"
       }
@@ -948,7 +948,7 @@
       "name": "Universidad San Carlos de Guatemala",
       "description": "La Universidad San Carlos de Guatemala, es una de las universidades colaboradoras del CIH-LMU y participantes del proyecto ECOH.",
       "url": "https://www.usac.edu.gt",
-      "logo": "/assets/original/logo_usac2_gu.png",
+      "logo": "./assets/original/logo_usac2_gu.png",
       "source": {
         "path": "app/src/main/res/values/strings.xml"
       }
@@ -958,7 +958,7 @@
       "name": "Museo de Historia Natural de Guatemala",
       "description": "El Museo de Historia Natural de la Universidad San Carlos de Guatemala, participante del proyecto ECOH.",
       "url": "https://www.facebook.com/MuseoDeHistoriaNaturalUsacMushnat/",
-      "logo": "/assets/original/logo_mushnatf2_gu.png",
+      "logo": "./assets/original/logo_mushnatf2_gu.png",
       "source": {
         "path": "app/src/main/res/values/strings.xml"
       }
@@ -968,7 +968,7 @@
       "name": "Jardín Botánico",
       "description": "El Jardín Botánico de la Universidad San Carlos de Guatemala, participante del proyecto ECOH.",
       "url": "https://jardinbotanico.usac.edu.gt/",
-      "logo": "/assets/original/logo_100_gu.png",
+      "logo": "./assets/original/logo_100_gu.png",
       "source": {
         "path": "app/src/main/res/values/strings.xml"
       }
@@ -979,25 +979,25 @@
     "url": "https://www.youtube.com/playlist?list=PLwsgVCyCrRhmG8nigzNYmT4I58y2zVecO"
   },
   "bins": {
-    "black": "/assets/original/game_img_garbage_black.png",
-    "blue": "/assets/original/game_img_garbage_blue.png",
-    "red": "/assets/original/game_img_garbage_red.png",
-    "silver": "/assets/original/game_img_garbage_silver.png",
-    "yellow": "/assets/original/game_img_garbage_yellow.png",
-    "green": "/assets/original/game_img_garbage_green.png",
-    "orange": "/assets/original/game_img_garbage_orange.png",
-    "celeste": "/assets/original/game_img_garbage_celeste.png"
+    "black": "./assets/original/game_img_garbage_black.png",
+    "blue": "./assets/original/game_img_garbage_blue.png",
+    "red": "./assets/original/game_img_garbage_red.png",
+    "silver": "./assets/original/game_img_garbage_silver.png",
+    "yellow": "./assets/original/game_img_garbage_yellow.png",
+    "green": "./assets/original/game_img_garbage_green.png",
+    "orange": "./assets/original/game_img_garbage_orange.png",
+    "celeste": "./assets/original/game_img_garbage_celeste.png"
   },
   "sounds": {
-    "correct": "/assets/original/sonido_buena.mp3",
-    "incorrect": "/assets/original/sonido_mala.mp3",
-    "win": "/assets/original/sonido_gano.mp3",
-    "lose": "/assets/original/sonido_perdio.mp3"
+    "correct": "./assets/original/sonido_buena.mp3",
+    "incorrect": "./assets/original/sonido_mala.mp3",
+    "win": "./assets/original/sonido_gano.mp3",
+    "lose": "./assets/original/sonido_perdio.mp3"
   },
   "brand": {
-    "icon": "/assets/original/ic_launcher_ecoh.png",
-    "project": "/assets/original/proyecto_ecoh.png",
-    "presentation": "/assets/original/begin_project_ecoh.png"
+    "icon": "./assets/original/ic_launcher_ecoh.png",
+    "project": "./assets/original/proyecto_ecoh.png",
+    "presentation": "./assets/original/begin_project_ecoh.png"
   },
   "sources": [
     {
