@@ -10,3 +10,30 @@ dialog{border:0;max-width:760px;width:calc(100% - 30px);border-radius:22px;paddi
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 @media(max-width:800px){.sidebar{visibility:hidden;overflow-y:auto}.sidebar.open{visibility:visible}}
+
+:root{--cih-green:#568541;--cih-deep:#284826;--cih-orange:#e87308;--cih-gold:#efa700;--cih-paper:#fbfaf3}
+body{background:var(--cih-paper);color:#263b25}
+a,.link-button{color:#355d2d}
+.sidebar,.gate-story,.hero{background:var(--cih-deep)}
+.btn{background:#3c6331}
+.btn:hover{background:#284826}
+.btn.secondary,.tag{background:#eef4e8;color:#35542c}
+.btn.lime,.btn.lime:hover{background:var(--cih-gold);color:#282314}
+.eyebrow{color:#47673c}
+.gate-story{justify-content:center;gap:1rem;border-bottom:6px solid var(--cih-gold)}
+.gate-story h1{margin:0;color:white}
+.gate-story p{color:#f2f6ec;margin-bottom:0}
+.ecoh-cover{width:min(100%,420px);height:auto;border-radius:1rem;background:white}
+.gate-form form{display:grid;gap:1.05rem}
+.gate-form form>label{display:grid;gap:.4rem;font-weight:650}
+.gate-form select,.gate-form input[type=number]{width:100%;min-width:0;min-height:46px;padding:.55rem .75rem;border:1px solid #829477;border-radius:.65rem;background:#fff;color:#263b25}
+.gate-form fieldset{margin:0;padding:.65rem 1rem;border:1px solid #829477;border-radius:.65rem}
+.gate-form fieldset label{display:inline-flex;gap:.45rem;align-items:center;min-height:44px;margin-right:1rem}
+.gate-form input[type=radio]{accent-color:var(--cih-green)}
+.gate-form .link-button{align-self:flex-start;margin-top:1rem}
+.partners{background:white;border-top:3px solid var(--cih-orange);padding:1rem;margin-top:1.25rem;border-radius:.65rem;width:100%}
+.partners>div{display:flex;justify-content:center;align-items:center;gap:clamp(.5rem,3vw,1.4rem)}
+.partners>div img{height:clamp(36px,8vw,60px);width:27%;object-fit:contain}
+.partners .partner-footer{display:block;width:100%;max-width:800px;margin:.75rem auto 0}
+.page-footer{flex-wrap:wrap}
+@media(max-width:650px){.gate-story{padding:1.2rem}.gate-story h1{font-size:1.8rem}.ecoh-cover{width:200px}.gate-form{padding:1.25rem}}

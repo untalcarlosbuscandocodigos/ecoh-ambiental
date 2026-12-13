@@ -17,7 +17,7 @@ const iconPaths = {
 const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${iconPaths[name] || iconPaths.leaf}"/></svg>`;
 const readSaved=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
 const saveLocal=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
-const state = {data:null,config:null,country:readSaved('ecoh-country-v2','BO'),route:'inicio',audience:readSaved('ecoh-entry-v2',null),round:null,progress:readSaved('ecoh-progress-v2',[]),quiz:null,sound:false,offline:!navigator.onLine};
+const state = {data:null,config:null,country:readSaved('ecoh-country-v2','BO'),route:'inicio',audience:null,round:null,progress:readSaved('ecoh-progress-v2',[]),quiz:null,sound:false,offline:!navigator.onLine};
 if (!['BO','GU'].includes(state.country)) state.country='BO';
 const countryName = () => state.country==='BO'?'Bolivia':'Guatemala';
 const admitted = () => ['adult','minor'].includes(state.audience);
@@ -50,16 +50,83 @@ const statusName = value => ({pending:'Pendiente',approved:'Aprobado',rejected:'
 function formLink(kind){
  const value=state.config.formsUrl;try{const u=new URL(value);if(u.protocol!=='https:'||u.hostname!=='script.google.com'||!/^\/macros\/s\/[^/]+\/exec$/.test(u.pathname))return null;u.searchParams.set('form',kind);return u.href;}catch{return null;}
 }
-function gate(){const link=formLink('adult');$('#app').innerHTML=`<main class="initial"><div class="card"><p class="eyebrow">ECOH Ambiental</p><h1>Aprende y cuida tu entorno.</h1><p>Selecciona el país del material educativo.</p>${countryPicker()}<h2>¿Tienes 18 años o más?</h2><div class="actions">${link?`<a class="btn" href="${escape(link)}">Sí, soy adulto · Primera entrada</a>`:'<p class="note">La entrada de adultos estará disponible cuando el responsable conecte el formulario privado.</p>'}<button class="btn secondary" data-action="minor">No, soy menor de edad</button></div><p>Los adultos completan una breve encuesta sin correo ni cuenta. Los menores entran sin responder preguntas personales.</p><button class="link-button" data-action="privacy">Privacidad y datos</button></div></main>`;}
-function shell(){$('#app').innerHTML=`<aside class="sidebar">${brand()}<p class="nav-label">EXPLORA Y PARTICIPA</p><nav class="nav" aria-label="Navegación principal">${navItems.map(([id,ico,title])=>`<a href="#${id}" class="${state.route===id?'active':''}" ${state.route===id?'aria-current="page"':''}>${icon(ico)}${title}</a>`).join('')}</nav><div class="sidebar-bottom"><a href="#privacidad">Privacidad y datos</a></div></aside><div class="shell"><header class="topbar"><button class="mobile-menu" aria-label="Abrir menú" aria-expanded="false" data-action="menu">${icon('menu')}</button><span class="topbar-title">Educación que se convierte en acción</span><div class="top-actions">${countryPicker()}<button class="btn secondary tiny" data-action="change-person">Cambiar de persona</button></div></header><main class="main" id="main" tabindex="-1">${state.offline?'<p class="note">Sin conexión. Puedes usar el material descargado. Los formularios, mapas y videos necesitan Internet.</p>':''}<div id="page"></div><footer class="page-footer"><span>ECOH Ambiental</span><a href="#privacidad">Privacidad y datos</a></footer></main></div>`;}
-function privacy(){return `<h1 id="modal-title">Privacidad y datos</h1><p>Responsable: Carlos, ECOH Ambiental. ${state.config.contactEmail?escape(state.config.contactEmail):'Contacto pendiente de configurar antes de publicar.'}</p><h2>Adultos</h2><p>La encuesta solicita edad, nivel de estudios y país de nacimiento para estadísticas del proyecto. No solicita nombre ni correo. Las respuestas se guardan en una hoja privada del responsable en Google Drive, separadas de los reportes de lugares. No se publican en GitHub.</p><h2>Menores</h2><p>Entran sin encuesta, cuenta ni perfil. Esta versión no envía estadísticas de sus entradas.</p><h2>Este navegador</h2><p>Recordamos la elección de entrada y el país del material. Solo para adultos, guardamos el progreso de juegos localmente. No almacenamos aquí las respuestas demográficas. Borrar los datos, usar otro navegador o navegación privada puede volver a mostrar la entrada. No identificamos personas únicas ni usamos la IP para recordar la entrada.</p><button class="btn secondary" data-action="clear-local">Borrar datos de este navegador</button><h2>Reportes</h2><p>Los adultos pueden enviar coordenadas y una fotografía de un lugar público. Quedan pendientes en Drive hasta su revisión. No incluyas rostros, matrículas ni domicilios particulares. Las fotos y ubicaciones aprobadas podrán publicarse en el mapa.</p><h2>Servicios externos</h2><p>Los formularios usan Google Apps Script y Drive. Los videos y mapas cargan YouTube y OpenStreetMap solo al abrirlos. El alojamiento y estos servicios pueden procesar datos técnicos de conexión según sus propias políticas. Borrar datos del navegador no elimina envíos anteriores en Drive; contacta al responsable con tu código de envío.</p>`;}
+const onboarding = { step: 1, age: '', birth: '', education: '', sucre: '' };
+const regionCodes = 'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' ');
+const regionNames = new Intl.DisplayNames(['es'], { type: 'region' });
+const countries = regionCodes.map(code => [code, regionNames.of(code)])
+ .sort((a,b) => a[1].localeCompare(b[1], 'es'));
+const educationLevels = ['Ninguno', 'Inicial', 'Primaria', 'Secundaria', 'Técnico', 'Universitario', 'Posgrado', 'Prefiero no responder'];
+
+function partners(){
+ return `<div class="partners" aria-label="Identidad institucional">
+  <div><img src="./assets/brand/cih.png" alt="CIH LMU"><img src="./assets/brand/target.png" alt="Centro de Competencia OH TARGET USFX"><img src="./assets/brand/one-health.png" alt="Una Salud"></div>
+  <img class="partner-footer" src="./assets/brand/cih-footer.png" alt="CIH LMU, DAAD exceed y Ministerio Federal de Cooperación Económica y Desarrollo de Alemania">
+ </div>`;
+}
+
+function gate(){
+ const {step, age, birth, education, sucre} = onboarding;
+ const choices = (entries, selected) => entries.map(([value, label]) =>
+  `<option value="${escape(value)}"${value===selected?' selected':''}>${escape(label)}</option>`).join('');
+ const screens = {
+  1: `<h2 id="gate-title">Cuéntanos sobre ti</h2>
+   <label>País de nacimiento<select name="birth" required><option value="">Selecciona un país</option>${choices(countries,birth)}</select></label>
+   <label>Edad en años<input name="age" type="number" min="0" max="120" step="1" inputmode="numeric" value="${escape(age)}" required></label>`,
+  2: `<h2 id="gate-title">Dos preguntas más</h2>
+   <label>Nivel de estudios más alto alcanzado<select name="education" required><option value="">Selecciona un nivel</option>${choices(educationLevels.map(v=>[v,v]),education)}</select></label>
+   <fieldset><legend>¿Vives en la ciudad de Sucre, Bolivia?</legend>
+   <label><input type="radio" name="sucre" value="si" ${sucre==='si'?'checked':''} required> Sí</label>
+   <label><input type="radio" name="sucre" value="no" ${sucre==='no'?'checked':''}> No</label></fieldset>`,
+  3: `<h2 id="gate-title">Primera entrada</h2>
+   <p>Ya puedes entrar a ECOH, aprender a separar residuos y jugar.</p>
+   <p class="small">Tus respuestas se descartan al entrar.</p>`
+ };
+ $('#app').innerHTML=`<main class="gate" id="main" tabindex="-1">
+  <section class="gate-story"><h1>ECOH Ambiental</h1>
+   <img class="ecoh-cover" src="./assets/brand/ecoh.png" alt="Proyecto ECOH, Clasifiquemos. ¡Por un mundo saludable!">
+   <p>Aprende a separar los residuos de casa y practica con juegos.</p>
+  </section>
+  <section class="gate-form" aria-labelledby="gate-title">
+   <p class="eyebrow">Paso ${step} de 3</p>
+   <form id="onboarding" autocomplete="off">${screens[step]}
+    <div class="actions">${step>1?'<button class="btn secondary" type="button" data-action="onboarding-back">Volver</button>':''}
+    <button class="btn" type="submit">${step===3?'Entrar a ECOH':'Continuar'}</button></div>
+   </form>
+   <button class="link-button" data-action="privacy">Privacidad y datos</button>
+   ${partners()}
+  </section>
+ </main>`;
+}
+
+function rememberOnboarding(form){
+ for(const [name,value] of new FormData(form)) onboarding[name]=value;
+}
+function moveOnboarding(step){
+ onboarding.step=step;
+ gate();
+ const title=$('#gate-title');
+ title.tabIndex=-1;
+ title.focus();
+}
+document.addEventListener('submit', event=>{
+ if(event.target.id!=='onboarding')return;
+ event.preventDefault();
+ rememberOnboarding(event.target);
+ if(onboarding.step<3){moveOnboarding(onboarding.step+1);return;}
+ state.audience=Number(onboarding.age)>=18?'adult':'minor';
+ if(!user())state.progress=[];
+ Object.assign(onboarding,{step:1,age:'',birth:'',education:'',sucre:''});
+ navigate();
+});
+function shell(){$('#app').innerHTML=`<aside class="sidebar">${brand()}<p class="nav-label">EXPLORA Y PARTICIPA</p><nav class="nav" aria-label="Navegación principal">${navItems.map(([id,ico,title])=>`<a href="#${id}" class="${state.route===id?'active':''}" ${state.route===id?'aria-current="page"':''}>${icon(ico)}${title}</a>`).join('')}</nav><div class="sidebar-bottom"><a href="#privacidad">Privacidad y datos</a></div></aside><div class="shell"><header class="topbar"><button class="mobile-menu" aria-label="Abrir menú" aria-expanded="false" data-action="menu">${icon('menu')}</button><span class="topbar-title">Educación que se convierte en acción</span><div class="top-actions">${countryPicker()}<button class="btn secondary tiny" data-action="change-person">Cambiar de persona</button></div></header><main class="main" id="main" tabindex="-1">${state.offline?'<p class="note">Sin conexión. Puedes usar el material descargado. Los formularios, mapas y videos necesitan Internet.</p>':''}<div id="page"></div><footer class="page-footer"><span>ECOH Ambiental</span><a href="#privacidad">Privacidad y datos</a>${partners()}</footer></main></div>`;}
+function privacy(){return `<h1 id="modal-title">Privacidad y datos</h1><p>Responsable: Carlos, ECOH Ambiental. ${state.config.contactEmail?escape(state.config.contactEmail):'Contacto pendiente de configurar antes de publicar.'}</p><h2>Preguntas de entrada</h2><p>Tu edad, país de nacimiento, nivel de estudios y respuesta sobre Sucre se usan durante la entrada y se descartan al terminar. La edad permite distinguir el acceso a reportes durante la visita.</p><h2>Este navegador</h2><p>Recordamos el país de la guía de reciclaje como preferencia, independientemente de las preguntas de entrada. Solo para adultos, guardamos el progreso de juegos localmente. No almacenamos aquí las respuestas demográficas. Borrar los datos, usar otro navegador o navegación privada puede volver a mostrar la entrada. No identificamos personas únicas ni usamos la IP para recordar la entrada.</p><button class="btn secondary" data-action="clear-local">Borrar datos de este navegador</button><h2>Reportes</h2><p>Los adultos pueden enviar coordenadas y una fotografía de un lugar público. Quedan pendientes en Drive hasta su revisión. No incluyas rostros, matrículas ni domicilios particulares. Las fotos y ubicaciones aprobadas podrán publicarse en el mapa.</p><h2>Servicios externos</h2><p>Los formularios usan Google Apps Script y Drive. Los videos y mapas cargan YouTube y OpenStreetMap solo al abrirlos. El alojamiento y estos servicios pueden procesar datos técnicos de conexión según sus propias políticas. Borrar datos del navegador no elimina envíos anteriores en Drive; contacta al responsable con tu código de envío.</p>`;}
 function places(){const items=state.config.places.filter(p=>p.country===state.country&&p.status==='approved'&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&Math.abs(p.lat)<=90&&Math.abs(p.lng)<=180);state.places=items;const link=user()?formLink('report'):null;return `${intro('Puntos revisados','Lugares de reciclaje','Consulta los materiales aceptados y la fecha de verificación de cada lugar.')} ${link?`<a class="btn" href="${escape(link)}" target="_blank" rel="noopener">Reportar un punto con coordenadas y foto</a>`:user()?'<p class="note">El formulario de reportes está pendiente de conexión.</p>':'<p class="note">Los reportes están disponibles para adultos. Puedes explorar los lugares publicados.</p>'}${items.length?`<div class="map-layout"><div>${items.map(p=>`<article class="place-item"><h2>${escape(p.name)}</h2><p>${escape(p.address)}</p><p>Recibe: ${escape(p.materials)}</p>${p.photo&&/^\.\/assets\/[a-zA-Z0-9_./-]+$/.test(p.photo)&&!p.photo.includes('..')?`<img src="${escape(p.photo)}" alt="${escape(p.name)}" loading="lazy">`:''}<p>Verificado: ${escape(p.verifiedAt||'Fecha pendiente')}</p><button class="btn secondary" data-map="${escape(p.id)}">Ver mapa</button></article>`).join('')}</div><div id="map-panel"><p>Selecciona un lugar para cargar su mapa.</p></div></div>`:'<div class="empty"><h2>Aún no hay puntos publicados.</h2><p>El responsable incorporará los lugares después de verificarlos. No mostramos ubicaciones de ejemplo.</p></div>'}`;}
 function news(){return `${intro('Información para actuar','Noticias y buenas ideas','Selección del responsable con enlaces a las fuentes.')}<div class="columns">${state.config.news.filter(n=>n.status==='published'&&['ALL',state.country].includes(n.country)).map(n=>`<article class="card"><h2>${escape(n.title)}</h2><p>${escape(n.summary)}</p><a href="${external(n.sourceUrl)}" target="_blank" rel="noopener noreferrer">Leer fuente original</a></article>`).join('')||'<p>No hay noticias publicadas todavía.</p>'}</div>`;}
 function finishRound(){const r=state.round;playSound(r.score>=4?'win':'lose');if(user()){let p=state.progress.find(p=>p.country===r.country&&p.level===r.level);if(!p){p={country:r.country,level:r.level,best:0,attempts:0};state.progress.push(p);}p.best=Math.max(p.best,r.score);p.attempts++;r.saveMessage=saveLocal('ecoh-progress-v2',state.progress)?'Resultado guardado solo en este navegador.':'No fue posible guardarlo en el navegador. Conservamos el resultado durante esta visita.';}else r.saveMessage='Resultado de esta sesión. No se guardó un perfil.';renderPage();}
 function renderPage(){const pages={inicio:home,aprender:learn,juegos:games,derechos:rights,lugares:places,videos,noticias:news,proyecto:project,privacidad:privacy};$('#page').innerHTML=(pages[state.route]||home)();}
 function render(){if(!admitted())gate();else{shell();renderPage();}}
-function navigate(){let h=location.hash.slice(1);if(h==='entrada-adulta'){state.audience='adult';if(!saveLocal('ecoh-entry-v2','adult'))toast('No se pudo recordar tu entrada.');history.replaceState(null,'',location.pathname+location.search+'#inicio');h='inicio';}if(h!==state.route){state.round=null;state.quiz=null;}state.route=h||'inicio';render();window.scrollTo(0,0);}
-function resetLocal(){for(const k of ['ecoh-entry-v2','ecoh-progress-v2','ecoh-country-v2'])try{localStorage.removeItem(k);}catch{}state.audience=null;state.progress=[];state.round=null;state.quiz=null;$('#modal').close();history.replaceState(null,'',location.pathname);render();}
+function navigate(){let h=location.hash.slice(1);if(h==='entrada-adulta'){history.replaceState(null,'',location.pathname+location.search+'#inicio');h='inicio';}if(h!==state.route){state.round=null;state.quiz=null;}state.route=h||'inicio';render();window.scrollTo(0,0);}
+function resetLocal(){for(const k of ['ecoh-entry-v2','ecoh-progress-v2','ecoh-country-v2'])try{localStorage.removeItem(k);}catch{}Object.assign(onboarding,{step:1,age:'',birth:'',education:'',sucre:''});state.audience=null;state.progress=[];state.round=null;state.quiz=null;$('#modal').close();history.replaceState(null,'',location.pathname);render();}
 document.addEventListener('change',e=>{if(e.target.matches('[data-country]')){state.country=e.target.value;saveLocal('ecoh-country-v2',state.country);state.round=null;state.quiz=null;render();}});
 document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el||el.disabled)return;
  if(el.dataset.lesson)return showLesson(el.dataset.lesson);
@@ -68,7 +135,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el
  if(el.dataset.quizOption){const z=state.quiz,q=state.data.rights.questions[z.index];if(z.checked)return;if(!q.multiple)z.selected=[];const id=el.dataset.quizOption;z.selected=z.selected.includes(id)?z.selected.filter(v=>v!==id):[...z.selected,id];$$('[data-quiz-option]').forEach(b=>{const yes=z.selected.includes(b.dataset.quizOption);b.classList.toggle('selected',yes);b.setAttribute('aria-pressed',yes);});return;}
  if(el.dataset.map){const p=state.places.find(p=>p.id===el.dataset.map);if(!p)return;const bbox=[p.lng-.012,p.lat-.008,p.lng+.012,p.lat+.008].join(',');$('#map-panel').innerHTML=`<iframe class="map-frame" title="${escape(p.name)}" src="https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${p.lat},${p.lng}" loading="lazy" referrerpolicy="no-referrer"></iframe><p>Cartografía de OpenStreetMap.</p>`;return;}
  switch(el.dataset.action){
- case 'minor':state.audience='minor';state.progress=[];saveLocal('ecoh-entry-v2','minor');render();break;
+ case 'onboarding-back':rememberOnboarding($('#onboarding'));moveOnboarding(onboarding.step-1);break;
  case 'privacy':modal(privacy());break;
  case 'clear-local':case 'change-person':resetLocal();break;
  case 'menu':el.setAttribute('aria-expanded',$('.sidebar').classList.toggle('open'));break;
