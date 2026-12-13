@@ -16,7 +16,24 @@ function setup_(){
  console.log('Almacenamiento privado creado. Configura APP_URL y CONTACT_EMAIL en las propiedades y después ENABLED=true.');
 }
 function config_(){const p=PropertiesService.getScriptProperties().getProperties();if(p.ENABLED!=='true'||!p.SHEET_ID||!p.PHOTO_FOLDER_ID||!/^https:\/\/[^\s?#]+\/$/.test(p.APP_URL||'')||!p.CONTACT_EMAIL)throw new Error('El responsable todavía no habilitó los formularios.');return p;}
+const REPORT_TYPES = ['Botadero clandestino','Contenedor oficial de EMAS','Punto de compra de reciclables','Contenedor','Punto de reciclaje','Otro punto de recolección'];
+function publicPlaces_(rows){
+ return rows.slice(1).filter(row=>row[2]==='Aprobado' && REPORT_TYPES.includes(row[3]) &&
+  typeof row[7]==='number' && typeof row[8]==='number' && Math.abs(row[7])<=90 && Math.abs(row[8])<=180)
+ .map(([id,date,,type,name,country,address,lat,lng,materials])=>({id,date,type,name,country,address,lat,lng,materials}));
+}
 function doGet(e){
+ const mode=e?.parameter?.form;
+ if(mode==='places'){
+  try{
+   const c=config_(), sh=SpreadsheetApp.openById(c.SHEET_ID).getSheetByName('Reportes');
+   const places=publicPlaces_(sh.getDataRange().getValues());
+   return ContentService.createTextOutput(JSON.stringify({places})).setMimeType(ContentService.MimeType.JSON);
+  }catch(error){
+   return ContentService.createTextOutput(JSON.stringify({error:'Mapa temporalmente no disponible'})).setMimeType(ContentService.MimeType.JSON);
+  }
+ }
+ if(mode!=='report')return HtmlService.createHtmlOutput('<h1>ECOH Ambiental</h1><p>La encuesta anterior está cerrada.</p><a href="https://untalcarlosbuscandocodigos.github.io/ecoh-ambiental/">Abrir ECOH Ambiental</a>');
  try{const c=config_();const t=HtmlService.createTemplateFromFile('Formulario');t.kind=e&&e.parameter.form==='report'?'report':'adult';t.contact=c.CONTACT_EMAIL;t.appUrl=c.APP_URL;t.challenge=challenge_();return t.evaluate().setTitle('ECOH Ambiental · Formulario').addMetaTag('viewport','width=device-width, initial-scale=1');}
  catch(e){return HtmlService.createHtmlOutput('<h1>ECOH Ambiental</h1><p>Los formularios aún no están disponibles. Inténtalo más tarde.</p>');}
 }
@@ -24,27 +41,31 @@ function challenge_(){const id=Utilities.getUuid();const a=2+Math.floor(Math.ran
 function text_(v,max){if(typeof v!=='string'||!v.trim()||v.trim().length>max)throw new Error('Revisa los campos del formulario.');return v.trim();}
 function cell_(v){return /^[=+\-@\t\r]/.test(v)?"'"+v:v;}
 function validate_(b){
- if(!b||b.adult!==true||b.consent!==true||b.website)throw new Error('Confirma que eres adulto y acepta el aviso.');
+ if(!b||b.consent!==true||b.website)throw new Error('Acepta el aviso para enviar el reporte.');
  if(!/^[a-f0-9-]{36}$/i.test(b.id||''))throw new Error('Código de envío inválido.');
  if(b.kind==='adult'){
+  if(b.adult!==true)throw new Error('Confirma que eres adulto.');
   const age=Number(b.age);if(!Number.isInteger(age)||age<18||age>120)throw new Error('La edad debe estar entre 18 y 120.');
   const levels=['Sin estudios formales','Primaria','Secundaria','Técnico o tecnológico','Universitario','Posgrado','Prefiero no responder'];if(!levels.includes(b.education))throw new Error('Selecciona un nivel de estudios.');
   return {sheet:'Adultos',row:[b.id,new Date().toISOString(),age,b.education,cell_(text_(b.birthCountry,80)),'2026-11-24']};
  }
- if(b.kind!=='report'||!['Contenedor','Punto de reciclaje','Otro punto de recolección'].includes(b.type))throw new Error('Selecciona el tipo de lugar.');
+ if(b.kind!=='report'||!REPORT_TYPES.includes(b.type))throw new Error('Selecciona el tipo de lugar.');
  const lat=Number(b.lat),lng=Number(b.lng);if(b.lat==null||b.lng==null||String(b.lat).trim()===''||String(b.lng).trim()===''||!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180)throw new Error('Revisa las coordenadas.');
- const row=[b.id,new Date().toISOString(),'Pendiente',b.type,cell_(text_(b.name,120)),cell_(text_(b.country,80)),cell_(text_(b.address,250)),lat,lng,cell_(text_(b.materials,300))];
+ const row=[b.id,new Date().toISOString(),'Pendiente',b.type,cell_(text_(b.name,120)),cell_(text_(b.country,80)),cell_(text_(b.address,250)),lat,lng,b.materials?.trim()?cell_(text_(b.materials,300)):''];
  if(typeof b.photo!=='string'||b.photo.length>1100000||!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(b.photo))throw new Error('Adjunta una fotografía JPEG válida de hasta 800 KB.');
  const bytes=Utilities.base64Decode(b.photo.split(',')[1]);if(bytes.length>800000||bytes.length<4||(bytes[0]&255)!==255||(bytes[1]&255)!==216||(bytes[2]&255)!==255||(bytes[bytes.length-2]&255)!==255||(bytes[bytes.length-1]&255)!==217)throw new Error('La fotografía no es válida.');
  return {sheet:'Reportes',row:row,bytes:bytes};
 }
 function submitEntry(b){
+ if(b?.kind!=='report')throw new Error('La encuesta anterior está cerrada.');
  const c=config_(),v=validate_(b),cache=CacheService.getScriptCache(),raw=cache.get(b.challengeId||'');
  if(!raw)throw new Error('El formulario expiró. Recarga esta página.');
  const challenge=JSON.parse(raw);if(challenge.used&&challenge.used!==b.id)throw new Error('Este formulario ya fue enviado. Recarga para un nuevo envío.');if(Number(b.answer)!==challenge.answer||Date.now()-challenge.time<2000)throw new Error('Revisa la suma de comprobación.');
  const lock=LockService.getScriptLock();if(!lock.tryLock(10000))throw new Error('Hay otros envíos en curso. Inténtalo de nuevo.');
  let file,saved=false;
  try{
+  const current=JSON.parse(cache.get(b.challengeId)||'null');
+  if(!current||(current.used&&current.used!==b.id))throw new Error('Abre un formulario nuevo.');
   const ss=SpreadsheetApp.openById(c.SHEET_ID),sh=ss.getSheetByName(v.sheet);
   const duplicate=sh.getLastRow()>1&&sh.getRange(2,1,sh.getLastRow()-1,1).createTextFinder(b.id).matchEntireCell(true).findNext();
   if(duplicate)return {id:b.id,returnUrl:c.APP_URL+(b.kind==='adult'?'#entrada-adulta':'#lugares')};

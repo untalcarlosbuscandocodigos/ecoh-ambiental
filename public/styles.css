@@ -37,3 +37,8 @@ a,.link-button{color:#355d2d}
 .partners .partner-footer{display:block;width:100%;max-width:800px;margin:.75rem auto 0}
 .page-footer{flex-wrap:wrap}
 @media(max-width:650px){.gate-story{padding:1.2rem}.gate-story h1{font-size:1.8rem}.ecoh-cover{width:200px}.gate-form{padding:1.25rem}}
+
+#places-map{height:clamp(340px,58vh,660px);border:1px solid #cbd8ca;border-radius:16px;background:#eaf1e6;isolation:isolate}
+.place-tools{margin:1.25rem 0}
+.place-tools select{padding:.45rem;border:1px solid #829477;border-radius:.5rem;background:white;color:inherit;max-width:100%}
+.ecoh-map-pin span{display:grid;place-items:center;width:34px;height:34px;border:2px solid white;border-radius:50%;color:white;font-size:21px;box-shadow:0 1px 5px #0007}

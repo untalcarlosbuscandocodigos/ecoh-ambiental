@@ -129,11 +129,63 @@ document.addEventListener('submit', event=>{
  navigate();
 });
 function shell(){$('#app').innerHTML=`<aside class="sidebar">${brand()}<p class="nav-label">EXPLORA Y PARTICIPA</p><nav class="nav" aria-label="Navegación principal">${navItems.map(([id,ico,title])=>`<a href="#${id}" class="${state.route===id?'active':''}" ${state.route===id?'aria-current="page"':''}>${icon(ico)}${title}</a>`).join('')}</nav><div class="sidebar-bottom"><a href="#privacidad">Privacidad y datos</a></div></aside><div class="shell"><header class="topbar"><button class="mobile-menu" aria-label="Abrir menú" aria-expanded="false" data-action="menu">${icon('menu')}</button><span class="topbar-title">Educación que se convierte en acción</span><div class="top-actions"><button class="btn secondary tiny" data-action="change-person">Cambiar de persona</button></div></header><main class="main" id="main" tabindex="-1">${state.offline?'<p class="note">Sin conexión. Puedes usar el material descargado. Los formularios, mapas y videos necesitan Internet.</p>':''}<div id="page"></div><footer class="page-footer"><span>ECOH Ambiental</span><a href="#privacidad">Privacidad y datos</a>${partners()}</footer></main></div>`;}
-function privacy(){return `<h1 id="modal-title">Privacidad y datos</h1><p>Responsable: Carlos, ECOH Ambiental. ${state.config.contactEmail?escape(state.config.contactEmail):'Contacto pendiente de configurar antes de publicar.'}</p><h2>Preguntas de entrada</h2><p>Tu edad, país de nacimiento, nivel de estudios y respuesta sobre Sucre se usan durante la entrada y se descartan al terminar. La edad permite distinguir el acceso a reportes durante la visita.</p><h2>Este navegador</h2><p>Recordamos el país de la guía de reciclaje como preferencia, independientemente de las preguntas de entrada. Solo para adultos, guardamos el progreso de juegos localmente. No almacenamos aquí las respuestas demográficas. Borrar los datos, usar otro navegador o navegación privada puede volver a mostrar la entrada. No identificamos personas únicas ni usamos la IP para recordar la entrada.</p><button class="btn secondary" data-action="clear-local">Borrar datos de este navegador</button><h2>Reportes</h2><p>Los adultos pueden enviar coordenadas y una fotografía de un lugar público. Quedan pendientes en Drive hasta su revisión. No incluyas rostros, matrículas ni domicilios particulares. Las fotos y ubicaciones aprobadas podrán publicarse en el mapa.</p><h2>Servicios externos</h2><p>Los formularios usan Google Apps Script y Drive. Los videos y mapas cargan YouTube y OpenStreetMap solo al abrirlos. El alojamiento y estos servicios pueden procesar datos técnicos de conexión según sus propias políticas. Borrar datos del navegador no elimina envíos anteriores en Drive; contacta al responsable con tu código de envío.</p>`;}
-function places(){const items=state.config.places.filter(p=>p.country===state.country&&p.status==='approved'&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&Math.abs(p.lat)<=90&&Math.abs(p.lng)<=180);state.places=items;const link=user()?formLink('report'):null;return `${intro('Puntos revisados','Lugares de reciclaje','Consulta los materiales aceptados y la fecha de verificación de cada lugar.')} ${link?`<a class="btn" href="${escape(link)}" target="_blank" rel="noopener">Reportar un punto con coordenadas y foto</a>`:user()?'<p class="note">El formulario de reportes está pendiente de conexión.</p>':'<p class="note">Los reportes están disponibles para adultos. Puedes explorar los lugares publicados.</p>'}${items.length?`<div class="map-layout"><div>${items.map(p=>`<article class="place-item"><h2>${escape(p.name)}</h2><p>${escape(p.address)}</p><p>Recibe: ${escape(p.materials)}</p>${p.photo&&/^\.\/assets\/[a-zA-Z0-9_./-]+$/.test(p.photo)&&!p.photo.includes('..')?`<img src="${escape(p.photo)}" alt="${escape(p.name)}" loading="lazy">`:''}<p>Verificado: ${escape(p.verifiedAt||'Fecha pendiente')}</p><button class="btn secondary" data-map="${escape(p.id)}">Ver mapa</button></article>`).join('')}</div><div id="map-panel"><p>Selecciona un lugar para cargar su mapa.</p></div></div>`:'<div class="empty"><h2>Aún no hay puntos publicados.</h2><p>El responsable incorporará los lugares después de verificarlos. No mostramos ubicaciones de ejemplo.</p></div>'}`;}
+function privacy(){return `<h1 id="modal-title">Privacidad y datos</h1><p>Responsable: Carlos, ECOH Ambiental. ${state.config.contactEmail?escape(state.config.contactEmail):'Contacto pendiente de configurar antes de publicar.'}</p><h2>Preguntas de entrada</h2><p>Tu edad, país de nacimiento, nivel de estudios y respuesta sobre Sucre se usan durante la entrada y se descartan al terminar. La edad se usa durante la visita para gestionar el progreso de los juegos.</p><h2>Este navegador</h2><p>Recordamos el país de la guía de reciclaje como preferencia, independientemente de las preguntas de entrada. Solo para adultos, guardamos el progreso de juegos localmente. No almacenamos aquí las respuestas demográficas. Borrar los datos, usar otro navegador o navegación privada puede volver a mostrar la entrada. No identificamos personas únicas ni usamos la IP para recordar la entrada.</p><button class="btn secondary" data-action="clear-local">Borrar datos de este navegador</button><h2>Reportes</h2><p>Cualquier persona puede enviar la ubicación y una fotografía de un lugar público. Quedan pendientes en Drive hasta su revisión. No incluyas rostros, matrículas ni domicilios particulares. El mapa solo muestra los datos del lugar después de su aprobación. La foto original queda privada.</p><h2>Servicios externos</h2><p>Los formularios usan Google Apps Script y Drive. Los videos y mapas cargan YouTube y OpenStreetMap solo al abrirlos. El alojamiento y estos servicios pueden procesar datos técnicos de conexión según sus propias políticas. Borrar datos del navegador no elimina envíos anteriores en Drive; contacta al responsable con tu código de envío.</p>`;}
+const placeTypes = {
+ 'Botadero clandestino':['⚠','#b35914'],
+ 'Contenedor oficial de EMAS':['▣','#287c3c'],
+ 'Punto de compra de reciclables':['♻','#225b92']
+};
+let placesMap, placeMarkers, publicPlaceRequest;
+function places(){
+ const link=formLink('report');
+ return `${intro('','Mapa de reciclaje y residuos','Explora lugares verificados o reporta un sitio con foto y ubicación.')}
+ ${link?`<a class="btn" href="${escape(link)}" target="_blank" rel="noopener">Reportar un lugar</a>`:''}
+ <div class="place-tools"><label>Tipo de lugar <select id="place-filter"><option value="">Todos</option>${Object.keys(placeTypes).map(type=>`<option>${escape(type)}</option>`).join('')}</select></label></div>
+ <div id="places-map" aria-label="Mapa de lugares aprobados"></div>
+ <p id="places-status" role="status">Cargando lugares aprobados…</p><div id="places-list" class="columns two"></div>`;
+}
+async function getPublicPlaces(){
+ const url=formLink('places');
+ if(!url)throw Error('El mapa no está conectado.');
+ const response=await fetch(url);
+ if(!response.ok)throw Error('No se pudo cargar el mapa.');
+ const data=await response.json();
+ if(!Array.isArray(data.places))throw Error('Los lugares no están disponibles.');
+ return data.places.filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&Math.abs(p.lat)<=90&&Math.abs(p.lng)<=180);
+}
+async function mountPlaces(){
+ const host=$('#places-map');
+ if(!host)return;
+ if(window.L){
+  placesMap=L.map(host).setView([-19.047,-65.26],13);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(placesMap);
+  placeMarkers=L.layerGroup().addTo(placesMap);
+ }
+ try {
+  publicPlaceRequest??=getPublicPlaces().catch(error=>{publicPlaceRequest=null;throw error;});
+  const results=await publicPlaceRequest;
+  if(!host.isConnected)return;
+  const filter=$('#place-filter');
+  function show(){
+   const rows=results.filter(p=>!filter.value||p.type===filter.value);
+   $('#places-status').textContent=rows.length?`${rows.length} lugares aprobados.`:'Aún no hay lugares aprobados para esta selección.';
+   $('#places-list').innerHTML=rows.map(p=>`<article class="place-item"><h2>${escape(p.name)}</h2><p>${escape(p.type)} · ${escape(p.country)}</p><p>${escape(p.address)}</p>${p.materials?`<p>Materiales: ${escape(p.materials)}</p>`:''}</article>`).join('');
+   if(!placeMarkers)return;
+   placeMarkers.clearLayers();
+   for(const p of rows){
+    const [symbol,color]=Object.hasOwn(placeTypes,p.type)?placeTypes[p.type]:['●','#494f55'];
+    const marker=L.divIcon({className:'ecoh-map-pin',iconSize:[34,34],iconAnchor:[17,17],html:`<span style="background:${color}">${symbol}</span>`});
+    const item=L.marker([p.lat,p.lng],{icon:marker,title:p.name}).addTo(placeMarkers);
+    const detail=document.createElement('div');detail.textContent=`${p.name} · ${p.type}`;item.bindPopup(detail);
+   }
+   if(rows.length)placesMap.fitBounds(rows.map(p=>[p.lat,p.lng]),{maxZoom:15,padding:[25,25]});
+  }
+  filter.addEventListener('change',show);show();
+ }catch {if(host.isConnected)$('#places-status').textContent='No se pudieron cargar los lugares aprobados. Intenta recargar la página.';}
+}
 function news(){return `${intro('Información para actuar','Noticias y buenas ideas','Selección del responsable con enlaces a las fuentes.')}<div class="columns">${state.config.news.filter(n=>n.status==='published'&&['ALL',state.country].includes(n.country)).map(n=>`<article class="card"><h2>${escape(n.title)}</h2><p>${escape(n.summary)}</p><a href="${external(n.sourceUrl)}" target="_blank" rel="noopener noreferrer">Leer fuente original</a></article>`).join('')||'<p>No hay noticias publicadas todavía.</p>'}</div>`;}
 function finishRound(){const r=state.round;playSound(r.score>=4?'win':'lose');if(user()){let p=state.progress.find(p=>p.country===r.country&&p.level===r.level);if(!p){p={country:r.country,level:r.level,best:0,attempts:0};state.progress.push(p);}p.best=Math.max(p.best,r.score);p.attempts++;r.saveMessage=saveLocal('ecoh-progress-v2',state.progress)?'Resultado guardado solo en este navegador.':'No fue posible guardarlo en el navegador. Conservamos el resultado durante esta visita.';}else r.saveMessage='Resultado de esta sesión. No se guardó un perfil.';renderPage();}
-function renderPage(){const pages={inicio:home,aprender:learn,juegos:games,derechos:rights,lugares:places,videos,noticias:news,proyecto:project,privacidad:privacy};$('#page').innerHTML=(state.route==='aprender'?`<div class="section-head"><div><strong>Guía de reciclaje</strong><p class="small muted">Elige el material que quieres consultar.</p></div>${countryPicker()}</div>`:'')+(pages[state.route]||home)();}
+function renderPage(){if(placesMap){placesMap.remove();placesMap=null;placeMarkers=null;}const pages={inicio:home,aprender:learn,juegos:games,derechos:rights,lugares:places,videos,noticias:news,proyecto:project,privacidad:privacy};$('#page').innerHTML=(state.route==='aprender'?`<div class="section-head"><div><strong>Guía de reciclaje</strong><p class="small muted">Elige el material que quieres consultar.</p></div>${countryPicker()}</div>`:'')+(pages[state.route]||home)();if(state.route==='lugares')mountPlaces();}
 function render(){if(!admitted())gate();else{shell();renderPage();}}
 function navigate(){let h=location.hash.slice(1);if(h==='entrada-adulta'){history.replaceState(null,'',location.pathname+location.search+'#inicio');h='inicio';}if(h!==state.route){state.round=null;state.quiz=null;}state.route=h||'inicio';render();window.scrollTo(0,0);}
 function resetLocal(){for(const k of ['ecoh-entry-v2','ecoh-progress-v2','ecoh-country-v2'])try{localStorage.removeItem(k);}catch{}Object.assign(onboarding,{step:1,age:'',birth:'',education:'',sucre:''});state.audience=null;state.progress=[];state.round=null;state.quiz=null;$('#modal').close();history.replaceState(null,'',location.pathname);render();}
@@ -143,7 +195,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el
  if(el.dataset.level){state.round=buildRound(state.data.lessons,state.country,Number(el.dataset.level));renderPage();return;}
  if(el.dataset.answer)return answer(el.dataset.answer);
  if(el.dataset.quizOption){const z=state.quiz,q=state.data.rights.questions[z.index];if(z.checked)return;if(!q.multiple)z.selected=[];const id=el.dataset.quizOption;z.selected=z.selected.includes(id)?z.selected.filter(v=>v!==id):[...z.selected,id];$$('[data-quiz-option]').forEach(b=>{const yes=z.selected.includes(b.dataset.quizOption);b.classList.toggle('selected',yes);b.setAttribute('aria-pressed',yes);});return;}
- if(el.dataset.map){const p=state.places.find(p=>p.id===el.dataset.map);if(!p)return;const bbox=[p.lng-.012,p.lat-.008,p.lng+.012,p.lat+.008].join(',');$('#map-panel').innerHTML=`<iframe class="map-frame" title="${escape(p.name)}" src="https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${p.lat},${p.lng}" loading="lazy" referrerpolicy="no-referrer"></iframe><p>Cartografía de OpenStreetMap.</p>`;return;}
+
  switch(el.dataset.action){
  case 'onboarding-back':rememberOnboarding($('#onboarding'));moveOnboarding(onboarding.step-1);break;
  case 'privacy':modal(privacy());break;

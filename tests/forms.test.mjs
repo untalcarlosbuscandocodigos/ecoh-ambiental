@@ -7,3 +7,11 @@ test('Reportes requieren tipo, coordenadas y fotografía válida',()=>{const b={
 test('La app estática no depende de correo ni del servidor anterior',()=>{const app=readFileSync(new URL('../public/app.js',import.meta.url),'utf8');assert.ok(!app.includes("fetch('/api/"));assert.ok(!app.includes('/api/register'));assert.ok(!app.includes('data-form="login"'));});
 
 test('Apps Script conserva los valores JSON de tipo y desafío sin doble escape',()=>{const html=readFileSync(new URL('../google-apps-script/Formulario.html',import.meta.url),'utf8');assert.ok(html.includes('<?!= JSON.stringify(kind) ?>'));assert.ok(html.includes('<?!= JSON.stringify(challenge.id) ?>'));});
+
+test('El mapa solo exporta puntos aprobados, sin enlaces privados ni notas',()=>{
+ const row=['id','2026-01-01','Aprobado','Contenedor oficial de EMAS','Mercado','Bolivia','Entrada',-19,-65,'Papel','URL privada','Nota privada'];
+ const result=context.publicPlaces_([[],row,[...row.slice(0,2),'Pendiente',...row.slice(3)],[...row.slice(0,7),100,...row.slice(8)]]);
+ assert.equal(result.length,1);
+ assert.equal(result[0].type,'Contenedor oficial de EMAS');
+ assert.ok(!JSON.stringify(result).includes('privada'));
+});
