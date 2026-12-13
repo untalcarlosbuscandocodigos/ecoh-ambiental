@@ -46,3 +46,5 @@ a,.link-button{color:#355d2d}
 .institution-logo{display:grid;place-items:center;flex:0 0 auto;width:clamp(100px,13vw,150px);min-height:90px;padding:10px;background:#fff;border:1px solid #e2e8dc;border-radius:10px}
 .institution-logo img{width:100%;height:90px;object-fit:contain}
 @media(max-width:520px){.institution-logo{width:min(100%,180px)}}
+
+#places-map.places-map-feature{height:clamp(370px,67vh,760px);margin:0 0 1rem}

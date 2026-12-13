@@ -138,10 +138,10 @@ const placeTypes = {
 let placesMap, placeMarkers, publicPlaceRequest;
 function places(){
  const link=formLink('report');
- return `${intro('','Mapa de reciclaje y residuos','Explora lugares verificados o reporta un sitio con foto y ubicación.')}
+ return `<h1>Lugares de reciclaje</h1>
+ <div id="places-map" class="places-map-feature" aria-label="Mapa de lugares aprobados"></div>
  ${link?`<a class="btn" href="${escape(link)}" target="_blank" rel="noopener">Reportar un lugar</a>`:''}
  <div class="place-tools"><label>Tipo de lugar <select id="place-filter"><option value="">Todos</option>${Object.keys(placeTypes).map(type=>`<option>${escape(type)}</option>`).join('')}</select></label></div>
- <div id="places-map" aria-label="Mapa de lugares aprobados"></div>
  <p id="places-status" role="status">Cargando lugares aprobados…</p><div id="places-list" class="columns two"></div>`;
 }
 async function getPublicPlaces(){
@@ -178,7 +178,8 @@ async function mountPlaces(){
     const item=L.marker([p.lat,p.lng],{icon:marker,title:p.name}).addTo(placeMarkers);
     const detail=document.createElement('div');detail.textContent=`${p.name} · ${p.type}`;item.bindPopup(detail);
    }
-   if(rows.length)placesMap.fitBounds(rows.map(p=>[p.lat,p.lng]),{maxZoom:15,padding:[25,25]});
+   if(rows.length===1){placesMap.setView([rows[0].lat,rows[0].lng],17);placeMarkers.getLayers()[0].openPopup();}
+   else if(rows.length)placesMap.fitBounds(rows.map(p=>[p.lat,p.lng]),{maxZoom:17,padding:[25,25]});
   }
   filter.addEventListener('change',show);show();
  }catch {if(host.isConnected)$('#places-status').textContent='No se pudieron cargar los lugares aprobados. Intenta recargar la página.';}
