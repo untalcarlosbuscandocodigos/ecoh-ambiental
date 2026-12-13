@@ -49,10 +49,10 @@ function videos(){
  return `${intro('Videos de ECOH','Videos sobre residuos','Elige un video de la colección.')}<div class="columns two">${videoIds.map((id,index)=>`
   <article class="card">
    <h2>Video ${index+1} de ECOH</h2>
-   <div class="video-frame" data-player="${id}">
+   ${id==='gXihcoV_7Jw'?`<p>Disponible para reproducir en YouTube.</p><a class="btn" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">Ver video 2 en YouTube</a>`:`<div class="video-frame" data-player="${id}">
     <div class="video-placeholder">${icon('play')}<button class="btn" data-action="load-video" data-video="${id}" aria-label="Reproducir video ${index+1}">Reproducir</button></div>
    </div>
-   <p><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer" aria-label="Abrir video ${index+1} en YouTube">Abrir en YouTube</a></p>
+   <p><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer" aria-label="Abrir video ${index+1} en YouTube">Abrir en YouTube</a></p>`}
   </article>`).join('')}</div>`;
 }
 function project(){return `${intro('Dos países, un propósito','Conoce el proyecto ECOH.','Materiales y entidades presentes en la aplicación original. Una iniciativa de educación y cuidado ambiental.')}<p class="note">Esta sección conserva referencias históricas del proyecto. Su presencia no implica una nueva afiliación ni confirma que los vínculos sigan vigentes.</p><div class="columns two">${state.data.institutions.map(i=>`<article class="card institution"><img src="${escape(i.logo)}" alt="Logotipo de ${escape(i.name)}" loading="lazy"><div><h3>${escape(i.name)}</h3><p>${escape(i.description)}</p>${i.url?`<a href="${external(i.url)}" target="_blank" rel="noopener noreferrer">Sitio de la institución</a>`:''}</div></article>`).join('')}</div>`;}
