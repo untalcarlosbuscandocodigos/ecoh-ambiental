@@ -17,7 +17,7 @@ const iconPaths = {
 const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${iconPaths[name] || iconPaths.leaf}"/></svg>`;
 const readSaved=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
 const saveLocal=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
-const state = {data:null,config:null,country:readSaved('ecoh-country-v2','BO'),route:'inicio',audience:null,round:null,progress:readSaved('ecoh-progress-v2',[]),quiz:null,sound:false,offline:!navigator.onLine};
+const state = {data:null,config:null,country:'BO',route:'inicio',audience:null,round:null,progress:readSaved('ecoh-progress-v2',[]),quiz:null,sound:true,offline:!navigator.onLine};
 if (!['BO','GU'].includes(state.country)) state.country='BO';
 const countryName = () => state.country==='BO'?'Bolivia':'Guatemala';
 const admitted = () => ['adult','minor'].includes(state.audience);
@@ -26,7 +26,6 @@ const categories = () => state.data.lessons.filter(v=>v.country===state.country)
 const date = value => new Date(value).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'});
 const button = (label, action, kind='') => `<button class="btn ${kind}" data-action="${action}">${label}</button>`;
 const flag = code => code==='BO'?'🇧🇴':'🇬🇹';
-function countryPicker(){return `<label class="country-select"><span>${flag(state.country)}</span><select aria-label="País del contenido" data-country><option value="BO" ${state.country==='BO'?'selected':''}>Bolivia</option><option value="GU" ${state.country==='GU'?'selected':''}>Guatemala</option></select></label>`;}
 function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),5500);}
 function modal(content){$('#modal-body').innerHTML=content;$('#modal').showModal();}
 function art(extra=''){const c=categories();return `<div class="${extra||'hero-art'}" aria-hidden="true"><div class="hero-circle"></div><img class="hero-bin" src="${escape(c[1].illustration)}" alt=""><img class="hero-object one" src="${escape(c[1].objects[0].image)}" alt=""><img class="hero-object two" src="${escape(c[2].objects[1].image)}" alt="">${extra?'':'<span class="hero-label">Cada residuo tiene su lugar</span>'}</div>`;}
@@ -34,21 +33,51 @@ function brand(){return `<a href="#inicio" class="brand"><img src="${escape(stat
 const navItems=[['inicio','home','Inicio'],['aprender','book','Aprende a separar'],['juegos','game','Juega y aprende'],['derechos','shield','Derechos y deberes'],['lugares','pin','Lugares de reciclaje'],['videos','play','Videos'],['noticias','news','Noticias'],['proyecto','people','Nuestro proyecto']];
 function intro(label,title,description){return `<div class="page-intro"><div class="eyebrow">${label}</div><h1>${title}</h1><p>${description}</p></div>`;}
 function home(){return `<div class="breadcrumb">Tu espacio ECOH / Inicio</div><section class="hero"><div class="hero-copy"><div class="eyebrow">Aprender también es cuidar</div><h1>Pequeñas acciones.<br><em>Un futuro más verde.</em></h1><p>Descubre cómo separar tus residuos y cuidar el lugar que compartimos. Hoy es un buen día para empezar.</p><a class="btn lime" href="#aprender">${icon('leaf')}Empieza a aprender</a></div>${art()}</section><div class="overview"><div class="overview-item"><div class="overview-icon">${icon('book')}</div><div><strong>6 tipos de residuos</strong><span>Explora el material de ${countryName()}</span></div></div><div class="overview-item"><div class="overview-icon">${icon('game')}</div><div><strong>3 retos para aprender</strong><span>Practica a tu propio ritmo</span></div></div><div class="overview-item"><div class="overview-icon">${icon('globe')}</div><div><strong>Una comunidad, dos países</strong><span>Bolivia y Guatemala</span></div></div></div><div class="section-head"><div><h2>¿Por dónde empezamos?</h2><p class="small muted">Explora, practica y lleva lo aprendido a tu día a día.</p></div></div><div class="columns"><article class="card feature"><div class="feature-icon">${icon('book')}</div><h3>Cada residuo en su lugar</h3><p>Conoce las categorías y reconoce los objetos que usas todos los días.</p><a href="#aprender">Explorar las fichas</a></article><article class="card feature"><div class="feature-icon">${icon('game')}</div><h3>Aprender jugando</h3><p>Tres retos de clasificación, imágenes y contenedores. ¿Te animas?</p><a href="#juegos">Elegir un reto</a></article><article class="card feature"><div class="feature-icon">${icon('shield')}</div><h3>Un ambiente para todos</h3><p>Descubre nuestros derechos y las acciones que nos corresponden.</p><a href="#derechos">Conocer mis derechos y deberes</a></article></div><div class="home-bottom"><article class="card community">${icon('pin')}<div><h3>Hagamos visible el reciclaje.</h3><p>Encuentra lugares verificados. Si conoces uno, puedes proponerlo para revisión.</p><a class="btn outline tiny" href="#lugares">Explorar lugares</a></div></article><article class="card video-teaser"><span class="tag orange">Aprende mirando</span><h3>Ideas para cuidar nuestro entorno</h3><p>Explora la selección de videos del proyecto.</p><a href="#videos" class="btn secondary tiny">${icon('play')}Ver la playlist</a></article></div>`;}
-function learn(){return `${intro('Reconoce · separa · transforma','Cada residuo tiene su lugar.','Explora las seis categorías del material educativo de ECOH para '+countryName()+'.')}<div class="columns">${categories().map((c,i)=>`<article class="card lesson"><div class="lesson-top"><span class="tag">${String(i+1).padStart(2,'0')} / ${countryName()}</span><img src="${escape(c.illustration)}" alt="Contenedor de ${escape(c.title)}"></div><div class="lesson-copy"><h3>${escape(c.title)}</h3><p>${escape(c.examples.slice(0,3).join(', '))}.</p><button class="btn secondary" data-lesson="${c.id}">Conocer esta categoría</button></div></article>`).join('')}</div><p class="note">Los colores corresponden al material de ECOH. Pueden cambiar según el municipio. Confirma qué residuos recibe cada punto local.</p>`;}
+function learn(){return `${intro('Aprende a separar','Guía de reciclaje','Descubre dónde va cada residuo y reconoce los objetos que usas en casa.')}<div class="columns">${categories().map((c,i)=>`<article class="card lesson"><div class="lesson-top"><span class="tag">${String(i+1).padStart(2,'0')} / ${countryName()}</span><img src="${escape(c.illustration)}" alt="Contenedor de ${escape(c.title)}"></div><div class="lesson-copy"><h3>${escape(c.title)}</h3><p>${escape(c.examples.slice(0,3).join(', '))}.</p><button class="btn secondary" data-lesson="${c.id}">Conocer esta categoría</button></div></article>`).join('')}</div><p class="note">Los colores corresponden al material de ECOH. Pueden cambiar según el municipio. Confirma qué residuos recibe cada punto local.</p>`;}
 function showLesson(id){const c=state.data.lessons.find(v=>v.id===id);if(!c)return;modal(`<div class="lesson-detail-header"><img src="${escape(c.illustration)}" alt=""><div><span class="eyebrow">${c.country==='BO'?'Bolivia':'Guatemala'} · Aprende a separar</span><h2 id="modal-title">${escape(c.title)}</h2></div></div><p>${escape(c.description)}</p><h3>Reconoce estos objetos</h3><div class="object-gallery">${c.objects.map(v=>`<div class="object-tile"><img src="${escape(v.image)}" alt="${escape(v.label)}"><p>${escape(v.label)}</p></div>`).join('')}</div><p class="note">Clasificación educativa ECOH. Consulta las indicaciones del servicio de recolección de tu comunidad, especialmente para residuos peligrosos.</p>`);}
 const levelNames=['','Reconoce el residuo','Descubre con imágenes','Cada objeto, en su lugar'];
 function games(){if(state.round)return gameView();const cats=categories();return `${intro('Pon a prueba lo aprendido','Tres retos. Muchos buenos hábitos.','Practica con los objetos de '+countryName()+'. Puedes repetir cada reto y mejorar a tu ritmo.')}<div class="columns">${[1,2,3].map((n)=>{const p=state.progress.find(p=>p.country===state.country&&p.level===n);return `<article class="card game-level"><span class="level-number">RETO 0${n}</span><div class="game-illustration"><img src="${escape(cats[n-1].objects[0].image)}" alt=""><img src="${escape(cats[n-1].illustration)}" alt=""></div><h2>${levelNames[n]}</h2><p>${['','Lee el nombre de un objeto y elige a qué categoría pertenece.','Observa cada imagen y encuentra su categoría.','Arrastra cada objeto a su contenedor. También puedes tocar el objeto y luego el destino.'][n]}</p><button class="btn" data-level="${n}">Comenzar reto</button><div class="game-score">${p?`Tu mejor resultado: ${p.best} de 6 · ${p.attempts} intento(s)`:'6 preguntas · sin límite de tiempo'}</div></article>`;}).join('')}</div><p class="note">${user()?'Tu mejor resultado se guarda solo en este navegador.':'Juegas sin perfil ni registro. No guardamos tus resultados al cerrar la sesión.'}</p>`;}
 function gameView(){const r=state.round;if(r.finished)return `<div class="card result">${icon('star')}<p class="eyebrow">Reto completado</p><h1>¡Cada intento cuenta!</h1><div class="result-number">${r.score}<span class="muted"> / 6</span></div><p>${r.score===6?'Reconociste todos los residuos. ¡Sigue practicando estos hábitos!':'Aprender es practicar. Revisa las fichas y vuelve a intentarlo cuando quieras.'}</p><p id="save-status" class="small muted">${escape(r.saveMessage||'')}</p><div class="actions"><button class="btn" data-level="${r.level}">Volver a jugar</button><button class="btn secondary" data-action="exit-game">Elegir otro reto</button></div></div>`;
  const q=r.questions[r.index];return `<div class="game-top"><div><p class="eyebrow">${countryName()} · Reto ${r.level}</p><h2>${levelNames[r.level]}</h2></div><div class="actions"><span class="tag">${r.index+1} de 6</span><button class="sound-button" data-action="sound" aria-label="${state.sound?'Desactivar':'Activar'} sonidos" aria-pressed="${state.sound}">${icon(state.sound?'sound':'mute')}</button><button class="btn secondary tiny" data-action="exit-game">Salir</button></div></div><div class="progress-track" role="progressbar" aria-label="Progreso del reto" aria-valuemin="0" aria-valuemax="6" aria-valuenow="${r.index}"><div class="progress-fill progress-step-${r.index}"></div></div><div class="card"><div class="game-prompt"><p class="small muted">${r.level===3?'Arrastra el objeto, o selecciónalo y elige un contenedor.':'¿A qué categoría pertenece este objeto?'}</p>${r.level===1?`<h1>${escape(q.item.label)}</h1>`:r.level===3?`<button class="draggable" draggable="true" data-action="select-object" aria-pressed="false"><img src="${escape(q.item.image)}" alt=""><strong>${escape(q.item.label)}</strong></button>`:`<img src="${escape(q.item.image)}" alt="${escape(q.item.label)}"><h3>${escape(q.item.label)}</h3>`}</div><div class="${r.level===3?'drop-board':'answer-options'}">${q.choices.map(c=>`<button class="${r.level===3?'drop-target':'answer'}" data-answer="${c.id}" ${r.answered?'disabled':''}>${r.level!==2?`<img src="${escape(c.illustration)}" alt="">`:''}<span>${escape(c.title)}</span></button>`).join('')}</div><div id="feedback" aria-live="polite"></div><div class="game-controls"><span class="small muted" id="live-score">${r.score} acierto(s) · Un objeto solo puntúa una vez.</span><button class="btn hidden" data-action="next-question" id="next-question">${r.index===5?'Ver resultado':'Siguiente objeto'}</button></div></div>`;}
+let gameAudio, musicTimer, musicBeat=0;
+function stopMusic(){
+ clearInterval(musicTimer);
+ musicTimer=null;
+ if(gameAudio?.state==='running')gameAudio.suspend().catch(()=>{});
+}
+function startMusic(){
+ if(!state.sound||musicTimer||!window.AudioContext)return;
+ gameAudio??=new AudioContext();
+ gameAudio.resume().catch(()=>{});
+ const tune=[72,76,79,76,74,77,81,77,72,76,79,84,79,76,74,71];
+ function tick(){
+  if(gameAudio.state!=='running')return;
+  const now=gameAudio.currentTime, tone=gameAudio.createOscillator(), vol=gameAudio.createGain();
+  tone.type='square';
+  tone.frequency.value=440*Math.pow(2,(tune[musicBeat++%tune.length]-69)/12);
+  vol.gain.setValueAtTime(.022,now);
+  vol.gain.exponentialRampToValueAtTime(.001,now+.16);
+  tone.connect(vol).connect(gameAudio.destination);
+  tone.start(now);tone.stop(now+.18);
+ }
+ tick();musicTimer=setInterval(tick,220);
+}
 function playSound(name){if(!state.sound)return;const audio=new Audio(state.data.sounds[name]);audio.volume=.35;audio.play().catch(()=>{});}
-async function answer(id){const r=state.round;if(!r)return;const result=answerRound(r,id);if(result===null)return;const q=r.questions[r.index],correct=q.choices.find(c=>c.id===q.correct);$$('[data-answer]').forEach(el=>{el.disabled=true;if(el.dataset.answer===q.correct)el.classList.add('correct');if(el.dataset.answer===id&&!result)el.classList.add('incorrect');});const fb=$('#feedback');fb.className=`game-feedback ${result?'':'bad'}`;fb.textContent=result?'¡Bien hecho! Identificaste su categoría.':`Sigamos aprendiendo: en este material, ${q.item.label.toLowerCase()} pertenece a «${correct.title}».`;$('#live-score').textContent=`${r.score} acierto(s) · Un objeto solo puntúa una vez.`;$('#next-question').classList.remove('hidden');$('#next-question').focus();playSound(result?'correct':'incorrect');}
+async function answer(id){const r=state.round;if(!r)return;const result=answerRound(r,id);if(result===null)return;const q=r.questions[r.index],correct=q.choices.find(c=>c.id===q.correct);$$('[data-answer]').forEach(el=>{el.disabled=true;if(el.dataset.answer===id)el.classList.add('picked');if(el.dataset.answer===q.correct)el.classList.add('correct');if(el.dataset.answer===id&&!result)el.classList.add('incorrect');});const fb=$('#feedback');fb.className=`game-feedback ${result?'':'bad'}`;fb.textContent=result?'¡Bien hecho! Identificaste su categoría.':`Sigamos aprendiendo: en este material, ${q.item.label.toLowerCase()} pertenece a «${correct.title}».`;$('#live-score').textContent=`${r.score} acierto(s) · Un objeto solo puntúa una vez.`;$('#next-question').classList.remove('hidden');$('#next-question').focus();playSound(result?'correct':'incorrect');}
 function rights(){if(state.quiz)return quizView();return `${intro('Cuidar es una responsabilidad compartida','Un ambiente saludable, para todos.','Conoce los derechos y deberes presentados en el material educativo original de ECOH.')}<div class="columns two">${state.data.rights.definitions.map(v=>`<article class="card"><div class="feature-icon">${icon('shield')}</div><h2>${escape(v.title)}</h2><p>${escape(v.text)}</p></article>`).join('')}</div><div class="card subtle section-head"><div><span class="eyebrow">Reflexiona con situaciones cotidianas</span><h2>¿Qué harías tú?</h2><p>Seis preguntas para descubrir cómo participar.</p></div><button class="btn" data-action="start-quiz">Comenzar preguntas</button></div><p class="note">Contenido educativo del proyecto. Las normas concretas y las responsabilidades institucionales deben consultarse en cada país.</p>`;}
 function quizView(){const qz=state.quiz;if(qz.index===state.data.rights.questions.length)return `<div class="card result">${icon('shield')}<h1>¡Gracias por reflexionar!</h1><p>${qz.score} de 6 preguntas respondidas correctamente.</p><p>${escape(state.data.rights.closing)}</p><button class="btn" data-action="exit-quiz">Volver a derechos y deberes</button></div>`;const q=state.data.rights.questions[qz.index];return `<div class="game-top"><span class="tag">Pregunta ${qz.index+1} de 6</span><button class="btn secondary tiny" data-action="exit-quiz">Salir</button></div><div class="card"><h2>${escape(q.prompt)}</h2><p class="small muted">${q.multiple?'Hay varias respuestas correctas. Selecciona todas las que correspondan.':'Selecciona una respuesta.'}</p><div class="answer-options quiz-options">${q.options.map(v=>`<button class="answer quiz-option" data-quiz-option="${v.id}" aria-pressed="false"><img src="${escape(v.image)}" alt=""><strong>${escape(v.text)}</strong></button>`).join('')}</div><div id="quiz-feedback" aria-live="polite"></div><div class="actions"><button class="btn" data-action="check-quiz" id="check-quiz">Comprobar respuesta</button><button class="btn hidden" data-action="next-quiz" id="next-quiz">${qz.index===5?'Terminar':'Siguiente pregunta'}</button></div></div>`;}
-const videoIds = ['LpnaaQ9wNHU','gXihcoV_7Jw','ERHkx4eazpE','deCsuEDdJyk','PVNgPmEhI9w'];
+const videoLessons = [
+ ['deCsuEDdJyk','¿Dónde se generan los residuos sólidos?','Where is solid waste generated?','Identifica los lugares donde se producen residuos en la vida diaria.'],
+ ['gXihcoV_7Jw','Efectos de una mala gestión de residuos sólidos','Effects of poor solid waste management','Descubre cómo una mala gestión afecta al ambiente y a la salud de la comunidad.'],
+ ['PVNgPmEhI9w','Aprendamos a clasificar',"Let's learn to classify",'Aprende a separar los residuos según el material del que están hechos.'],
+ ['ERHkx4eazpE','Recolección de residuos sólidos','Solid waste collection','Conoce qué papel cumple la recolección después de separar los residuos.'],
+ ['LpnaaQ9wNHU','Lumbricultura en tus residuos sólidos orgánicos','Vermiculture for your organic solid waste','Explora cómo las lombrices ayudan a aprovechar los residuos orgánicos.']
+];
+const videoIds=videoLessons.map(([id])=>id);
 function videos(){
- return `${intro('Videos de ECOH','Videos sobre residuos','Elige un video de la colección.')}<div class="columns two">${videoIds.map((id,index)=>`
+ return `${intro('Videos de ECOH','Videos sobre residuos','Elige un video de la colección.')}<div class="columns two">${videoLessons.map(([id,title,english,description],index)=>`
   <article class="card">
-   <h2>Video ${index+1} de ECOH</h2>
+   <h2>${escape(title)}</h2><p class="muted" lang="en">${escape(english)}</p><p>${escape(description)}</p>
    ${id==='gXihcoV_7Jw'?`<p>Disponible para reproducir en YouTube.</p><a class="btn" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">Ver video 2 en YouTube</a>`:`<div class="video-frame" data-player="${id}">
     <div class="video-placeholder">${icon('play')}<button class="btn" data-action="load-video" data-video="${id}" aria-label="Reproducir video ${index+1}">Reproducir</button></div>
    </div>
@@ -186,15 +215,14 @@ async function mountPlaces(){
 }
 function news(){return `${intro('Información para actuar','Noticias y buenas ideas','Selección del responsable con enlaces a las fuentes.')}<div class="columns">${state.config.news.filter(n=>n.status==='published'&&['ALL',state.country].includes(n.country)).map(n=>`<article class="card"><h2>${escape(n.title)}</h2><p>${escape(n.summary)}</p><a href="${external(n.sourceUrl)}" target="_blank" rel="noopener noreferrer">Leer fuente original</a></article>`).join('')||'<p>No hay noticias publicadas todavía.</p>'}</div>`;}
 function finishRound(){const r=state.round;playSound(r.score>=4?'win':'lose');if(user()){let p=state.progress.find(p=>p.country===r.country&&p.level===r.level);if(!p){p={country:r.country,level:r.level,best:0,attempts:0};state.progress.push(p);}p.best=Math.max(p.best,r.score);p.attempts++;r.saveMessage=saveLocal('ecoh-progress-v2',state.progress)?'Resultado guardado solo en este navegador.':'No fue posible guardarlo en el navegador. Conservamos el resultado durante esta visita.';}else r.saveMessage='Resultado de esta sesión. No se guardó un perfil.';renderPage();}
-function renderPage(){if(placesMap){placesMap.remove();placesMap=null;placeMarkers=null;}const pages={inicio:home,aprender:learn,juegos:games,derechos:rights,lugares:places,videos,noticias:news,proyecto:project,privacidad:privacy};$('#page').innerHTML=(state.route==='aprender'?`<div class="section-head"><div><strong>Guía de reciclaje</strong><p class="small muted">Elige el material que quieres consultar.</p></div>${countryPicker()}</div>`:'')+(pages[state.route]||home)();if(state.route==='lugares')mountPlaces();}
+function renderPage(){if(state.route!=='juegos'||!state.round||state.round.finished)stopMusic();if(placesMap){placesMap.remove();placesMap=null;placeMarkers=null;}const pages={inicio:home,aprender:learn,juegos:games,derechos:rights,lugares:places,videos,noticias:news,proyecto:project,privacidad:privacy};$('#page').innerHTML=(pages[state.route]||home)();if(state.route==='lugares')mountPlaces();}
 function render(){if(!admitted())gate();else{shell();renderPage();}}
 function navigate(){let h=location.hash.slice(1);if(h==='entrada-adulta'){history.replaceState(null,'',location.pathname+location.search+'#inicio');h='inicio';}if(h!==state.route){state.round=null;state.quiz=null;}state.route=h||'inicio';render();window.scrollTo(0,0);}
-function resetLocal(){for(const k of ['ecoh-entry-v2','ecoh-progress-v2','ecoh-country-v2'])try{localStorage.removeItem(k);}catch{}Object.assign(onboarding,{step:1,age:'',birth:'',education:'',sucre:''});state.audience=null;state.progress=[];state.round=null;state.quiz=null;$('#modal').close();history.replaceState(null,'',location.pathname);render();}
-document.addEventListener('change',e=>{if(e.target.matches('[data-country]')){state.country=e.target.value;saveLocal('ecoh-country-v2',state.country);state.round=null;state.quiz=null;render();}});
+function resetLocal(){stopMusic();for(const k of ['ecoh-entry-v2','ecoh-progress-v2','ecoh-country-v2'])try{localStorage.removeItem(k);}catch{}Object.assign(onboarding,{step:1,age:'',birth:'',education:'',sucre:''});state.audience=null;state.progress=[];state.round=null;state.quiz=null;$('#modal').close();history.replaceState(null,'',location.pathname);render();}
 document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el||el.disabled)return;
  if(el.dataset.lesson)return showLesson(el.dataset.lesson);
- if(el.dataset.level){state.round=buildRound(state.data.lessons,state.country,Number(el.dataset.level));renderPage();return;}
- if(el.dataset.answer)return answer(el.dataset.answer);
+ if(el.dataset.level){state.round=buildRound(state.data.lessons,state.country,Number(el.dataset.level));musicBeat=0;startMusic();renderPage();return;}
+ if(el.dataset.answer){if(state.round?.level===3&&!$('.draggable.selected'))return toast('Toca primero el objeto o arrástralo al contenedor.');return answer(el.dataset.answer);}
  if(el.dataset.quizOption){const z=state.quiz,q=state.data.rights.questions[z.index];if(z.checked)return;if(!q.multiple)z.selected=[];const id=el.dataset.quizOption;z.selected=z.selected.includes(id)?z.selected.filter(v=>v!==id):[...z.selected,id];$$('[data-quiz-option]').forEach(b=>{const yes=z.selected.includes(b.dataset.quizOption);b.classList.toggle('selected',yes);b.setAttribute('aria-pressed',yes);});return;}
 
  switch(el.dataset.action){
@@ -203,12 +231,12 @@ document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el
  case 'clear-local':case 'change-person':resetLocal();break;
  case 'menu':el.setAttribute('aria-expanded',$('.sidebar').classList.toggle('open'));break;
  case 'exit-game':state.round=null;renderPage();break;
- case 'sound':state.sound=!state.sound;el.innerHTML=icon(state.sound?'sound':'mute');el.setAttribute('aria-pressed',state.sound);break;
+ case 'sound':state.sound=!state.sound;if(state.sound)startMusic();else stopMusic();el.innerHTML=icon(state.sound?'sound':'mute');el.setAttribute('aria-pressed',state.sound);el.setAttribute('aria-label',state.sound?'Desactivar sonidos':'Activar sonidos');break;
  case 'select-object':el.classList.toggle('selected');el.setAttribute('aria-pressed',el.classList.contains('selected'));toast('Elige el contenedor.');break;
  case 'next-question':if(nextQuestion(state.round)){if(state.round.finished)finishRound();else renderPage();}break;
  case 'start-quiz':state.quiz={index:0,score:0,selected:[],checked:false};renderPage();break;
  case 'exit-quiz':state.quiz=null;renderPage();break;
- case 'check-quiz':{const z=state.quiz;if(z.checked)return;if(!z.selected.length)return toast('Selecciona una respuesta.');const q=state.data.rights.questions[z.index],correct=sameAnswers(z.selected,q.correct);if(correct)z.score++;z.checked=true;$$('[data-quiz-option]').forEach(b=>{b.disabled=true;b.classList.toggle('correct',q.correct.includes(b.dataset.quizOption));});$('#quiz-feedback').textContent=(correct?'¡Muy bien! ':'Sigamos aprendiendo. ')+q.feedback;el.classList.add('hidden');$('#next-quiz').classList.remove('hidden');break;}
+ case 'check-quiz':{const z=state.quiz;if(z.checked)return;if(!z.selected.length)return toast('Selecciona una respuesta.');const q=state.data.rights.questions[z.index],correct=sameAnswers(z.selected,q.correct);if(correct)z.score++;z.checked=true;$$('[data-quiz-option]').forEach(b=>{b.disabled=true;b.classList.toggle('correct',q.correct.includes(b.dataset.quizOption));b.classList.toggle('incorrect',z.selected.includes(b.dataset.quizOption)&&!q.correct.includes(b.dataset.quizOption));});$('#quiz-feedback').textContent=(correct?'¡Muy bien! ':'Sigamos aprendiendo. ')+q.feedback;el.classList.add('hidden');$('#next-quiz').classList.remove('hidden');break;}
  case 'next-quiz':state.quiz.index++;state.quiz.selected=[];state.quiz.checked=false;renderPage();break;
  case 'load-video':{
   const id=el.dataset.video;
@@ -222,7 +250,40 @@ document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el
  }
 });
 document.addEventListener('dragstart',e=>{if(e.target.closest('.draggable'))e.dataTransfer.setData('text/plain',state.round.questions[state.round.index].item.id);});
-document.addEventListener('dragover',e=>{if(e.target.closest('[data-answer]')&&!state.round?.answered)e.preventDefault();});
+document.addEventListener('dragover',e=>{
+ const target=e.target.closest('.drop-target');
+ if(target&&state.round?.level===3&&!state.round.answered){e.preventDefault();target.classList.add('drop-hover');}
+});
+document.addEventListener('dragleave',e=>e.target.closest('.drop-target')?.classList.remove('drop-hover'));
+document.addEventListener('dragend',()=>$$('.drop-hover').forEach(el=>el.classList.remove('drop-hover')));
+let touchDrag;
+document.addEventListener('pointerdown',e=>{
+ const object=e.target.closest('.draggable');
+ if(!object||e.pointerType==='mouse'||state.round?.answered)return;
+ touchDrag={object,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
+ object.setPointerCapture(e.pointerId);
+});
+document.addEventListener('pointermove',e=>{
+ const d=touchDrag;if(!d||d.id!==e.pointerId)return;
+ const x=e.clientX-d.x,y=e.clientY-d.y;
+ if(!d.moved&&Math.hypot(x,y)<8)return;
+ d.moved=true;
+ d.object.style.translate=`${x}px ${y}px`;
+ d.object.classList.add('touch-dragging');
+ $$('.drop-hover').forEach(el=>el.classList.remove('drop-hover'));
+ document.elementFromPoint(e.clientX,e.clientY)?.closest('.drop-target')?.classList.add('drop-hover');
+});
+function endTouchDrag(e){
+ const d=touchDrag;if(!d||d.id!==e.pointerId)return;
+ touchDrag=null;
+ const target=d.moved&&e.type==='pointerup'?document.elementFromPoint(e.clientX,e.clientY)?.closest('.drop-target'):null;
+ d.object.classList.remove('touch-dragging');d.object.style.translate='';
+ $$('.drop-hover').forEach(el=>el.classList.remove('drop-hover'));
+ if(d.moved){const block=event=>event.stopPropagation();d.object.addEventListener('click',block,{once:true,capture:true});setTimeout(()=>d.object.removeEventListener('click',block,true),350);}
+ if(target)answer(target.dataset.answer);
+}
+document.addEventListener('pointerup',endTouchDrag);
+document.addEventListener('pointercancel',endTouchDrag);
 document.addEventListener('drop',e=>{const el=e.target.closest('[data-answer]');if(el){e.preventDefault();if(state.round&&!state.round.finished&&e.dataTransfer.getData('text/plain')===state.round.questions[state.round.index].item.id)answer(el.dataset.answer);}});
 $('#close-modal').addEventListener('click',()=>$('#modal').close());
 window.addEventListener('hashchange',navigate);
