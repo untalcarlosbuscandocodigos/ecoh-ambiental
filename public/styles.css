@@ -48,3 +48,20 @@ a,.link-button{color:#355d2d}
 @media(max-width:520px){.institution-logo{width:min(100%,180px)}}
 
 #places-map.places-map-feature{height:clamp(370px,67vh,760px);margin:0 0 1rem}
+
+.quiz-option.correct,.answer.correct,.drop-target.correct{background:#dcf4df;border-color:#478057;color:#183c21}
+.quiz-option.incorrect,.answer.incorrect,.drop-target.incorrect{background:#ffe0df;border-color:#b94640;color:#611e1b}
+.quiz-option:disabled,.answer:disabled,.drop-target:disabled{opacity:1}
+.draggable{touch-action:none}
+.draggable img{pointer-events:none}
+.draggable.touch-dragging{position:relative;z-index:5;pointer-events:none;transition:none}
+.drop-target.drop-hover{outline:3px solid #b88b28;outline-offset:3px;background:#fff3d6}
+@media(prefers-reduced-motion:no-preference){
+ .game-prompt{animation:ecoh-appear .24s ease-out}
+ .picked.correct{animation:ecoh-bounce .38s ease-out}
+ .picked.incorrect{animation:ecoh-shake .32s ease-out}
+ .draggable.selected{animation:ecoh-bounce .3s ease-out}
+}
+@keyframes ecoh-appear{from{opacity:0;transform:translateY(6px)}}
+@keyframes ecoh-bounce{35%{transform:scale(1.06)}}
+@keyframes ecoh-shake{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
